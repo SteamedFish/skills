@@ -4,7 +4,7 @@
   ],
   "sources": {
     "mattpocock": {
-      "sha": "70f2f73db0dd548f0d122a93e90abcaef479de57",
+      "sha": "7d55f9a14a54024f08706e8425e5a79260f77864",
       "discovered": [
         "ask-matt",
         "chief-of-staff",
@@ -23,6 +23,7 @@
         "improve-codebase-architecture",
         "loop-me",
         "migrate-to-shoehorn",
+        "perfect-docs",
         "pr",
         "prototype",
         "research",
@@ -71,7 +72,7 @@
       ]
     },
     "qingyun": {
-      "sha": "4ad397361bcb59b0791b84783ed99ef91d4b2f07",
+      "sha": "9efd67cc7cafd1117079a8fba2fbaedfd5377336",
       "discovered": [
         "answer-me-with-html"
       ],
