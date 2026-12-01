@@ -2,9 +2,9 @@
   "mattpocock": {
     "repo": "https://github.com/mattpocock/skills",
     "ref": "main",
-    "sha": "7d55f9a14a54024f08706e8425e5a79260f77864",
+    "sha": "d6247c9b7df9733540d4cc49ca52b86ea8c598da",
     "cfg": "73d80b709b6d",
-    "synced_at": "2026-11-30T14:01:11.581924+00:00"
+    "synced_at": "2026-12-01T21:36:36.523619+00:00"
   },
   "cloudflare": {
     "repo": "https://github.com/cloudflare/security-audit-skill",
@@ -23,8 +23,8 @@
   "qingyun": {
     "repo": "https://github.com/QingYunA/answer-me-with-html",
     "ref": "main",
-    "sha": "9efd67cc7cafd1117079a8fba2fbaedfd5377336",
+    "sha": "20a2bf75f6f8017431e72e7b307614116a09dea4",
     "cfg": "30b9e0e46f24",
-    "synced_at": "2026-11-30T14:01:12.667988+00:00"
+    "synced_at": "2026-12-01T21:36:37.998737+00:00"
   }
 }
