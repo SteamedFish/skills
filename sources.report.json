@@ -4,7 +4,7 @@
   ],
   "sources": {
     "mattpocock": {
-      "sha": "e946a268133cd39384f3cc0394d8c0ea90ae1b70",
+      "sha": "cc623ae5a96eafacdc0119c9c7050e1d177b192d",
       "discovered": [
         "ask-matt",
         "chief-of-staff",
@@ -72,7 +72,7 @@
       ]
     },
     "qingyun": {
-      "sha": "91bb64b17e570f5a23ee77ea1c0cf46b0b6c6800",
+      "sha": "dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697",
       "discovered": [
         "answer-me-with-html"
       ],
