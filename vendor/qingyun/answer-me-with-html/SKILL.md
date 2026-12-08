@@ -127,7 +127,7 @@ file: tcp-handshake # when the title has few or no English letters: a short Engl
 cols: 3             # most columns in a sheet row (a whole number), default 3
 source: RFC 9293    # any other key is shown in the page header's meta line
 ---
-The core conclusion in one or two sentences (optional): this first paragraph, before any ## heading, is the lead.
+The core conclusion in one or two sentences (optional): this first paragraph, before any ## heading, is the lead. Write it as a plain paragraph, with no `Lead:` label and no `:::` block.
 
 ## A Panel title {span=2 meta="small text, top right"}
 Plain Markdown: paragraphs, lists, tables, quotes.
@@ -148,7 +148,7 @@ Write a component as a fenced code block (```` ```flow ```` … ```` ``` ````); 
 
 | Shape of the information | Component | Minimal syntax |
 |---|---|---|
-| What connects to what, architecture, decision branches | `flow [LR]` | `A -> B: label`, `A --> C` dashed, `A -> B & C` fan-out, `{decision?}` `(start)` `[(database)]`, `*emphasis`, `group name: A, B`, no node IDs: `{OK?}`, not `B{OK?}` |
+| What connects to what, architecture, decision branches | `flow [LR]` | `A -> B: label`, `A --> C` dashed, `A -> B & C` fan-out, `A <-> B` two-way, `Name \| subtitle` second line (a subtitle with `:` or `&` goes in brackets: `[Cache \| TTL: 60 s]`), `{decision?}` `(start)` `[(database)]`, `*emphasis`, `group name: A, B`, no node IDs: `{OK?}`, not `B{OK?}` |
 | A state machine: states and the events between them, a connection lifecycle, a protocol handshake | `state [LR]` | `[*] -> Idle`, `Idle -> Open: connect()`, `Open -> Open: retransmit` (self-transition), `Open -> [*]` |
 | A data model: entities, their columns and the relations between them | `er [LR]` | entity at column 0, indented `name [type] [PK\|FK\|UK]` fields, `user_id FK -> User`, `User 1--* Order: places` |
 | Classes, code interfaces and their relationships | `class [LR]` | declare `class User` and `interface Store`, indent `+id: string` or `+save(): void`, then `User ..> Store: uses` |

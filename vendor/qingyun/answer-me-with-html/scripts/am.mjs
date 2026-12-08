@@ -895,6 +895,7 @@ var DELTA_CSS = `/* Change markers (only on pages that have one). Only the Chang
 `;
 var RTL_CSS = '/* Right-to-left pages (html[dir="rtl"]: Hebrew, Arabic, Persian, Urdu, Yiddish). base.css uses logical properties, so the layout\n   mirrors by itself; this file holds only what logical properties cannot say. A left-to-right page never carries it. */\n\n/* Code, diffs and paths read left to right in every language. Inline code is isolated, so the text around it keeps its order. */\nhtml[dir="rtl"] .am-codeblock, html[dir="rtl"] .am-code, html[dir="rtl"] pre { direction: ltr; text-align: left; }\nhtml[dir="rtl"] :not(pre) > code { direction: ltr; unicode-bidi: isolate; }\n\n/* Small labels use the monospace font. No common monospace font has Hebrew or Arabic letters, so the browser borrows a fixed-width\n   fallback that spaces the letters apart; letter spacing and capitals also break these scripts. Labels use the sans font instead. */\nhtml[dir="rtl"] .am-md th, html[dir="rtl"] .am-kv dt, html[dir="rtl"] .am-head-meta b, html[dir="rtl"] .am-panel-meta,\nhtml[dir="rtl"] .am-annot-meta, html[dir="rtl"] .am-tree-tag, html[dir="rtl"] .am-timeline--v .am-tl-when,\nhtml[dir="rtl"] .am-diagram .am-cluster-label, html[dir="rtl"] .am-delta-bar, html[dir="rtl"] .am-lim-val,\nhtml[dir="rtl"] .am-colophon, html[dir="rtl"] .am-reply textarea {\n  font-family: var(--font-sans); letter-spacing: normal; text-transform: none;\n}\nhtml[dir="rtl"] .am-head h1 { letter-spacing: normal; }\n/* The annotated sentence is set in the sans font too; src/components/annot.js measures the placement of its notes in that font. */\nhtml[dir="rtl"] .am-annot-line { font-family: var(--font-sans); }\n\n/* Diagram text: the drawing is already mirrored (src/components/flow.js, sequence.js); the text inside reads right to left. */\nhtml[dir="rtl"] .am-diagram svg { direction: rtl; }\n\n/* Limits scale: the ticks are placed from the right (src/components/limits.js), so each one centres on its point from that side. */\nhtml[dir="rtl"] .am-lim-ticks span { transform: translateX(50%); }\nhtml[dir="rtl"] .am-lim-ticks span:first-child { transform: none; }\n\n/* The limits value is written in the page language (src/languages/he.js: "420 of 1000 KB" in Hebrew words), so it reads right to left\n   like the label. The label, its note and the value are isolated from each other: "Redis" at the end of a label and "70%" at the\n   start of its note would otherwise run together as one left-to-right piece. */\nhtml[dir="rtl"] .am-lim-head > span, html[dir="rtl"] .am-lim-note, html[dir="rtl"] .am-lim-val { unicode-bidi: isolate; }\n\n/* Horizontal timeline: a date written the Hebrew way (15.11.2026) is wider than a year, and in a narrow panel the dates of\n   neighbouring items ran into each other ("1.12.202615.11.2026"). The date shrinks to fit its column, never above its usual 15px. */\nhtml[dir="rtl"] .am-timeline--h .am-tl-when { font-size: min(var(--am-fs-heading), calc(100cqi / var(--n, 1) / 6.2)); white-space: nowrap; }\n@container (max-width: 560px) {\n  html[dir="rtl"] .am-timeline--h .am-tl-when { font-size: var(--am-fs-heading); }\n}\n\n/* Video player (src/video/render.js): the scenes lay out right to left like a page, and what video.css places with left / right mirrors here.\n   A theme mirrors its own placements with video.rtlCss. The controls row stays left to right, as in common video players: the play\n   button on the left, then the clock, the progress bar with its chapter ticks, the speed and the export button. */\nhtml[dir="rtl"][data-video] .amv-ruler--top span + span, html[dir="rtl"][data-video] .amv-ruler--bottom span + span { border-left: 0; border-right: 1px solid var(--line); }\nhtml[dir="rtl"][data-video] .amv-titleblock { text-align: right; }\n/* The title block labels and the scene header numbers use the monospace font in video.css: sans here, as for the small page labels above. */\nhtml[dir="rtl"][data-video] .amv-titleblock b, html[dir="rtl"][data-video] .amv-scene-meta { font-family: var(--font-sans); letter-spacing: normal; }\nhtml[dir="rtl"][data-video] .amv-titleblock div + div { border-left: 0; border-right: 1px solid var(--line); }\nhtml[dir="rtl"][data-video] .amv-controls { direction: ltr; }\n\n/* Remark mode: a note inside a code block reads in the page direction, not in the left-to-right direction of the code. */\nhtml[dir="rtl"] pre .am-mark-note { direction: rtl; }\n/* A code block reads left to right, so its inline start is its left edge; the mark bar goes to the right like the other marks. */\nhtml[dir="rtl"] pre.am-mark { border-inline-start: 0; padding-inline-start: 0; border-inline-end: 3px solid var(--mark); }\n';
 var CHART_CSS = '/* Charts (src/components/chart.js). Only a page with a chart carries this file, the way only a page with math carries the math styles.\n   Series colors are the diagram tokens --series-1 to --series-6 (docs/reference.md, "Diagram tokens"): a theme that sets one wins, and\n   the fallbacks are the fixed palette below (Tableau 10 style), a set for light and a set for dark. Bars carry their value, the legend names\n   the series and the data table holds the numbers, so a color is never the only way to read a bar. The axis, grid and labels read the usual\n   tokens, so a theme that sets nothing still gets a chart in its own colors. */\nhtml {\n  --am-ch-1: #4e79a7; --am-ch-2: #f28e2b; --am-ch-3: #e15759; --am-ch-4: #76b7b2; --am-ch-5: #59a14f; --am-ch-6: #b07aa1;\n}\nhtml[data-mode="dark"] {\n  --am-ch-1: #7aa6d6; --am-ch-2: #f5a55a; --am-ch-3: #ef7f80; --am-ch-4: #8fd0cb; --am-ch-5: #7cc472; --am-ch-6: #c99bbd;\n}\n@media (prefers-color-scheme: dark) {\n  html[data-mode="auto"] {\n    --am-ch-1: #7aa6d6; --am-ch-2: #f5a55a; --am-ch-3: #ef7f80; --am-ch-4: #8fd0cb; --am-ch-5: #7cc472; --am-ch-6: #c99bbd;\n  }\n}\n\n.am-ch-s1 { fill: var(--series-1, var(--am-ch-1)); }\n.am-ch-s2 { fill: var(--series-2, var(--am-ch-2)); }\n.am-ch-s3 { fill: var(--series-3, var(--am-ch-3)); }\n.am-ch-s4 { fill: var(--series-4, var(--am-ch-4)); }\n.am-ch-s5 { fill: var(--series-5, var(--am-ch-5)); }\n.am-ch-s6 { fill: var(--series-6, var(--am-ch-6)); }\n/* A highlighted row of a single series takes the accent color; in a chart with a highlight the other rows are gray (a line is never gray). */\n.am-ch-hi { fill: var(--accent, #1d5fbf); }\n.am-ch-row.is-dim .am-ch-bar, .am-ch-row.is-dim .am-ch-slice, .am-ch-row.is-dim .am-ch-sw { fill: var(--line-2, #d6dae1); fill: color-mix(in oklch, var(--ink-3, #8b929e) 40%, var(--paper, #ffffff)); }\n\n/* A line: a stroke in the series color, a dot on each point; the dot has an outline in the paper color where lines cross. A pie slice has\n   the same outline, which is the gap between slices. */\n.am-ch-line { fill: none; stroke-width: 2.5; stroke-linecap: round; }\n.am-ch-line.am-ch-s1 { stroke: var(--series-1, var(--am-ch-1)); }\n.am-ch-line.am-ch-s2 { stroke: var(--series-2, var(--am-ch-2)); }\n.am-ch-line.am-ch-s3 { stroke: var(--series-3, var(--am-ch-3)); }\n.am-ch-line.am-ch-s4 { stroke: var(--series-4, var(--am-ch-4)); }\n.am-ch-line.am-ch-s5 { stroke: var(--series-5, var(--am-ch-5)); }\n.am-ch-line.am-ch-s6 { stroke: var(--series-6, var(--am-ch-6)); }\n.am-ch-dot, .am-ch-slice { stroke: var(--paper, #ffffff); stroke-width: 1.5; }\n.am-ch-slice { stroke-width: 2; stroke-linejoin: round; }\n.am-ch-guide { stroke: var(--ink-3, #8b929e); stroke-width: 1; stroke-dasharray: 3 3; }\n\n.am-ch-grid { stroke: var(--line-2, #d6dae1); stroke-width: 1; }\n.am-ch-zero { stroke: var(--ink-3, #8b929e); stroke-width: 1; }\n.am-diagram .am-ch-cat, .am-diagram .am-ch-leg { fill: var(--ink-2, #4b5260); font-size: var(--am-fs-d-chartCat); }\n.am-diagram .am-ch-tick, .am-diagram .am-ch-val { fill: var(--ink-2, #4b5260); font-size: var(--am-fs-d-chartTick); }\n/* The value labels of a highlighted row in a chart with several series take the color of their series, in a heavier weight to read on it. */\n.am-diagram .am-ch-val.am-ch-s1, .am-diagram .am-ch-val.am-ch-s2, .am-diagram .am-ch-val.am-ch-s3, .am-diagram .am-ch-val.am-ch-s4, .am-diagram .am-ch-val.am-ch-s5, .am-diagram .am-ch-val.am-ch-s6 { font-weight: 600; }\n.am-diagram .am-ch-val.am-ch-s1 { fill: var(--series-1, var(--am-ch-1)); }\n.am-diagram .am-ch-val.am-ch-s2 { fill: var(--series-2, var(--am-ch-2)); }\n.am-diagram .am-ch-val.am-ch-s3 { fill: var(--series-3, var(--am-ch-3)); }\n.am-diagram .am-ch-val.am-ch-s4 { fill: var(--series-4, var(--am-ch-4)); }\n.am-diagram .am-ch-val.am-ch-s5 { fill: var(--series-5, var(--am-ch-5)); }\n.am-diagram .am-ch-val.am-ch-s6 { fill: var(--series-6, var(--am-ch-6)); }\n/* A value label may sit over a line or a guide: a halo in the paper color keeps it readable. */\n.am-diagram .am-ch-val { paint-order: stroke; stroke: var(--paper, #ffffff); stroke-width: 3px; stroke-linejoin: round; }\n.am-diagram .am-ch-num { fill: var(--ink-2, #4b5260); font-size: var(--am-fs-d-chartCat); font-variant-numeric: tabular-nums; }\n.am-diagram .am-ch-total { fill: var(--ink, #1a1d23); font-weight: 600; }\n\n/* The data table under the chart: collapsed, for a screen reader and for a reader who wants the numbers. It looks like a Markdown table. */\n.am-ch-data { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line-2); text-align: start; font-size: var(--am-fs-text); }\n.am-ch-data summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; font: var(--am-fs-label)/1.3 var(--font-mono); color: var(--ink-3); letter-spacing: .04em; }\n.am-ch-data summary::-webkit-details-marker { display: none; }\n.am-ch-data summary::before { content: ""; width: 0; height: 0; border-block: 4px solid transparent; border-inline-start: 6px solid currentColor; transition: transform .15s; }\n.am-ch-data[open] summary::before { transform: rotate(90deg); }\n/* The triangle points to the end side, which is the left on a right-to-left page: it turns the other way to point down. */\nhtml[dir="rtl"] .am-ch-data[open] summary::before { transform: rotate(-90deg); }\n@media (prefers-reduced-motion: reduce) { .am-ch-data summary::before { transition: none; } }\n.am-ch-data summary:hover { color: var(--ink); }\n.am-ch-data table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: var(--am-fs-text); }\n.am-ch-data thead th { font: var(--am-fs-label)/1.3 var(--font-mono); color: var(--ink-2); font-weight: 400; padding: 6px 10px; border-bottom: 1px solid var(--line); }\n.am-ch-data thead th::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-inline-end: 6px; }\n.am-ch-data thead th:nth-child(2)::before { background: var(--series-1, var(--am-ch-1)); }\n.am-ch-data thead th:nth-child(3)::before { background: var(--series-2, var(--am-ch-2)); }\n.am-ch-data thead th:nth-child(4)::before { background: var(--series-3, var(--am-ch-3)); }\n.am-ch-data thead th:nth-child(5)::before { background: var(--series-4, var(--am-ch-4)); }\n.am-ch-data thead th:nth-child(6)::before { background: var(--series-5, var(--am-ch-5)); }\n.am-ch-data thead th:nth-child(7)::before { background: var(--series-6, var(--am-ch-6)); }\n.am-ch-data--pie thead th::before { content: none; }\n.am-ch-data th, .am-ch-data td { padding: 7px 10px; font-variant-numeric: tabular-nums; }\n.am-ch-data th[scope="row"] { text-align: start; font-weight: 400; }\n/* Numbers read left to right in every language and line up on their right edge, under the series name. */\n.am-ch-data td, .am-ch-data thead th { text-align: right; }\n.am-ch-data tbody tr:nth-child(even) > * { background: var(--fill); }\n';
+var SUBTITLE_CSS = '/* Node subtitles (flow, "Name | subtitle"). Only a page with one carries this file, the way only a page with a chart carries the chart styles.\n   The subtitle reads the usual tokens, so every theme and mode works. */\n.am-diagram .am-node-sub { fill: var(--ink-2, #4b5260); font-size: var(--am-fs-d-edge); font-weight: 400; }\n.am-diagram .am-node--hi .am-node-sub { fill: var(--hi-text, var(--accent, #1d5fbf)); }\n';
 var IMAGE_LIGHTBOX_CSS = "/* Image pages only: click an image to open it at full size. */\n.am-md img, .am-intro img, .am-panel-body img {\n  max-width: 100%; max-height: 70vh; height: auto; cursor: zoom-in;\n}\n.am-md img:focus-visible, .am-intro img:focus-visible, .am-panel-body img:focus-visible {\n  outline: 2px solid var(--accent); outline-offset: 3px;\n}\n\n/* \u2500\u2500 Image Lightbox \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */\n.am-image-lightbox[hidden] { display: none !important; }\n.am-image-lightbox {\n  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;\n  padding: clamp(16px, 4vw, 48px); background: rgba(0, 0, 0, 0.78);\n  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);\n}\n.am-image-lightbox img {\n  display: block; width: auto; max-width: 100%; max-height: calc(100vh - 2 * clamp(16px, 4vw, 48px));\n  max-height: calc(100dvh - 2 * clamp(16px, 4vw, 48px)); height: auto;\n  object-fit: contain; cursor: zoom-out; box-shadow: 0 12px 48px rgba(0, 0, 0, 0.35);\n}\n.am-image-lightbox-close {\n  position: absolute; top: 14px; inset-inline-end: 14px; width: 36px; height: 36px; padding: 0;\n  border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 50%; background: rgba(0, 0, 0, 0.35);\n  color: #fff; font: var(--am-fs-heading)/1 var(--font-sans); cursor: pointer;\n}\n.am-image-lightbox-close:hover { background: rgba(0, 0, 0, 0.6); }\n.am-image-lightbox-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }\nbody.am-image-lightbox-open { overflow: hidden; }\n@media print { .am-image-lightbox { display: none !important; } }\n";
 var MATH_CSS = `
 
@@ -1387,6 +1388,160 @@ span.am-step-badge {
 @keyframes am-step-flow { to { stroke-dashoffset: -20; } }
 `;
 var STEPS_JS = "// \u2500\u2500 Steps block: the bar, the boxes and the clicks \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n// The markup already carries every step (a number on its item and its first line, a list under the pair), so a page with no script still reads.\n// This script makes the block live: a bar with Previous, Next and the step count; a click on an item or on a line number boxes the lines of its\n// step and shows the note above them; the arrow keys move and Esc clears. The css hides the static numbers and the list while am-steps--live is on,\n// on screen only, so print and image export show the numbers. The block can take focus (tabindex -1), so a click on a line number leaves the keys working.\n// Explain mode (data-mode=\"explain\", no code): the list stays on the page and is the other side of the pair. Its entries become buttons, the\n// selected step marks its entry (aria-current=\"step\"), and there is no note. The page is not scrolled to the entry; focus() scrolls it when a key moved the focus.\n(() => {\n  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;\n  const fill = (text, values) => text.replace(/\\{(\\w+)\\}/g, (m, key) => (key in values ? String(values[key]) : m));\n\n  for (const root of document.querySelectorAll('.am-steps')) {\n    const total = Number(root.dataset.steps);\n    const linked = [...root.querySelectorAll('[data-link]')].filter((el) => !el.closest('.am-steps-list'));\n    const lines = linked.filter((el) => el.classList.contains('am-ln'));\n    const items = linked.filter((el) => !el.classList.contains('am-ln'));\n    const entries = [...root.querySelectorAll('.am-steps-entry[data-link]')];\n    for (const entry of entries) {\n      entry.setAttribute('role', 'button');\n      entry.tabIndex = 0;\n    }\n    const groups = [...root.querySelectorAll('g[data-ends]')].map((g) => ({ ends: g.dataset.ends.split(' '), edge: g.querySelector('.am-edge') }));\n\n    const button = (kind, label) => {\n      const b = document.createElement('button');\n      b.type = 'button';\n      b.className = 'am-btn';\n      b.dataset.steps = kind;\n      b.textContent = label;\n      b.setAttribute('aria-label', label.replace(/[\u2190\u2192]/g, '').trim());\n      return b;\n    };\n    const bar = document.createElement('div');\n    bar.className = 'am-steps-bar';\n    bar.dataset.exportSkip = '';\n    const prev = button('prev', root.dataset.prev);\n    const next = button('next', root.dataset.next);\n    const count = document.createElement('span');\n    count.className = 'am-steps-count';\n    count.setAttribute('aria-live', 'polite');\n    const hint = document.createElement('span');\n    hint.className = 'am-steps-hint';\n    hint.textContent = root.dataset.hint;\n    bar.setAttribute('role', 'group');\n    bar.setAttribute('aria-label', root.dataset.bar);\n    bar.append(prev, count, next, hint);\n    root.tabIndex = -1;\n    root.prepend(bar);\n    root.classList.add('am-steps--live');\n\n    let current = -1;\n    let note = null;\n    const of = (list, i) => list.filter((el) => el.dataset.link === String(i));\n    const listed = (i, part) => root.querySelector(`.am-steps-list [data-link=\"${i}\"] .am-steps-${part}`);\n\n    // A button that has the focus keeps the keys of the block only while it is enabled: the browser moves the focus of a disabled one out of the block.\n    const enable = (button, on) => {\n      if (!on && document.activeElement === button) root.focus({ preventScroll: true });\n      button.disabled = !on;\n    };\n\n    function select(i, { scroll = true } = {}) {\n      for (const el of root.querySelectorAll('.am-step-on')) el.classList.remove('am-step-on', 'am-step-first', 'am-step-last');\n      for (const el of items) el.classList.remove('am-step-sel');\n      for (const el of entries) {\n        el.classList.remove('am-step-current');\n        el.removeAttribute('aria-current');\n      }\n      for (const { edge } of groups) edge?.classList.remove('am-step-edge');\n      note?.remove();\n      note = null;\n      current = i;\n      enable(prev, i > 0);\n      enable(next, i < total - 1);\n      if (i < 0) {\n        count.textContent = root.dataset.idle;\n        return;\n      }\n      count.textContent = fill(root.dataset.count, { n: i + 1, m: total, item: listed(i, 'item')?.textContent ?? '' });\n      const boxed = of(lines, i);\n      for (const l of boxed) l.classList.add('am-step-on');\n      boxed[0]?.classList.add('am-step-first');\n      boxed.at(-1)?.classList.add('am-step-last');\n      for (const el of of(items, i)) el.classList.add('am-step-sel');\n      for (const el of of(entries, i)) {\n        el.classList.add('am-step-current');\n        el.setAttribute('aria-current', 'step');\n      }\n      for (const { ends, edge } of groups) if (ends.includes(String(i))) edge?.classList.add('am-step-edge');\n      if (boxed[0]) {\n        note = document.createElement('span');\n        note.className = 'am-steps-note';\n        note.dataset.exportSkip = '';\n        const head = document.createElement('strong');\n        head.append(`${i + 1}. `, ...listed(i, 'item').cloneNode(true).childNodes);\n        note.append(head);\n        const text = listed(i, 'text');\n        if (text) note.append(' ', ...text.cloneNode(true).childNodes);\n        boxed[0].before(note);\n      }\n      if (scroll) (note ?? boxed[0] ?? of(entries, i)[0])?.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });\n    }\n    const step = (by) => { if (by > 0 || current >= 0) select(Math.min(total - 1, Math.max(0, current + by))); };\n\n    // The number sits in the start padding of its line; a click on the code text is left to text selection.\n    const inGutter = (line, e) => {\n      const style = getComputedStyle(line);\n      const rect = line.getBoundingClientRect();\n      const x = style.direction === 'rtl' ? rect.right - e.clientX : e.clientX - rect.left;\n      return x <= parseFloat(style.paddingInlineStart) - 6;\n    };\n\n    root.addEventListener('click', (e) => {\n      const pressed = e.target.closest('.am-steps-bar button');\n      if (pressed) return step(pressed.dataset.steps === 'next' ? 1 : -1);\n      const el = e.target.closest('[data-link]');\n      if (!el || (el.closest('.am-steps-list') && !el.classList.contains('am-steps-entry')) || e.target.closest('a')) return;\n      const isLine = el.classList.contains('am-ln');\n      if (isLine && !inGutter(el, e)) return;\n      select(Number(el.dataset.link), { scroll: !isLine });\n      if (isLine) root.focus({ preventScroll: true });\n    });\n    root.addEventListener('keydown', (e) => {\n      if (e.target.closest('input, textarea, select') || e.altKey || e.ctrlKey || e.metaKey) return;\n      const el = e.target.closest('[data-link]');\n      const pickable = el && !el.classList.contains('am-ln') && (!el.closest('.am-steps-list') || el.classList.contains('am-steps-entry'));\n      const item = pickable && !e.target.closest('a') ? el : null;\n      if (item && (e.key === 'Enter' || e.key === ' ')) {\n        e.preventDefault();\n        select(Number(item.dataset.link));\n      } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {\n        e.preventDefault();\n        const rtl = getComputedStyle(root).direction === 'rtl';\n        step((e.key === 'ArrowRight') !== rtl ? 1 : -1);\n        if (item) (item.classList.contains('am-steps-entry') ? of(entries, current) : of(items, current))[0]?.focus();\n      } else if (e.key === 'Escape') {\n        select(-1);\n      }\n    });\n    select(-1);\n  }\n})();\n";
+var EXPLORER_CSS = `/* Explorer pages (src/explorer.js). The Document view: each level stacks its diagram, at the full width of the column, above the numbered
+   list of its steps, at any width; each entry's details follow its lead line and line up with its text. */
+.am-explorer .am-steps-pair,
+.am-explorer .am-steps-pair:has(> .am-steps-diagram:first-child) { grid-template-columns: minmax(0, 1fr); }
+.am-level-text { margin: 0 0 14px; }
+.am-explorer .am-doc-lead { margin: -8px 0 20px; }
+.am-steps-list--explain > li { margin: 6px 0; }
+.am-steps-details { margin: 2px 0 10px; padding-inline-start: 13px; font-size: var(--am-fs-text); }
+.am-steps-details > :first-child { margin-top: 0; }
+.am-steps-details > :last-child { margin-bottom: 0; }
+
+/* What the explorer view adds to the page (src/runtime/explorer-view.js) shows only in that view. */
+.am-ex-tabs, .am-ex-play, .am-ex-nodehead, .am-ex-list-head, .am-ex-related, .am-ex-group, .am-ex-resizer, .am-ex-zoom { display: none; }
+
+/* The explorer view: the page is a header, a canvas and a sidebar, laid out from the elements of the Document view. On screen only, so print,
+   an export and a page without script keep the Document view. The header height (--ex-head-h) and the toolbar size are measured by the script. */
+@media screen {
+  html.am-ex { --ex-side: 340px; --ex-canvas-h: calc((100vh - var(--ex-head-h, 56px)) / 2); overflow: hidden; }
+  @supports (height: 100dvh) { html.am-ex { --ex-canvas-h: calc((100dvh - var(--ex-head-h, 56px)) / 2); } }
+  html.am-ex.am-ex-collapsed { --ex-side: 0px !important; }
+  html.am-ex body { overflow: hidden; }
+  .am-ex .am-doc.am-explorer { max-width: none; margin: 0; padding: 0; }
+
+  /* Header: the title, a tab for each level, Play. The toolbar floats over its end; the header keeps clear of it. */
+  .am-ex .am-head {
+    position: fixed; top: 0; inset-inline: 0; z-index: 8; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+    padding-block: 10px; padding-inline: 16px calc(var(--ex-bar-w, 300px) + 24px); background: var(--paper); border-bottom: 1px solid var(--line);
+  }
+  .am-ex .am-head::before, .am-ex .am-colophon, .am-ex .am-sub, .am-ex .am-head-meta { display: none; }
+  .am-ex .am-head h1 { order: 0; font-size: var(--am-fs-heading); line-height: 1.3; min-width: 0; overflow-wrap: anywhere; }
+  .am-ex .am-ex-tabs { order: 1; display: flex; flex: 1 1 auto; flex-wrap: wrap; gap: 6px; min-width: 0; }
+  .am-ex .am-ex-play { order: 2; display: block; }
+  .am-ex-tab {
+    display: inline-flex; align-items: center; gap: 6px; font: var(--am-fs-small)/1 var(--font-sans); padding: 7px 10px; color: var(--ink-2);
+    background: transparent; border: 1px solid var(--line-2); border-radius: var(--radius); cursor: pointer; white-space: nowrap;
+  }
+  .am-ex-tab:hover { border-color: var(--ink-3); color: var(--ink); }
+  .am-ex-tab:focus-visible, .am-ex-rel:focus-visible, .am-ex-back:focus-visible, .am-ex-resizer:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .am-ex-tab[aria-current="page"] { color: var(--accent); background: var(--accent-bg); border-color: var(--accent); font-weight: 600; }
+  .am-ex-tab-id { font-family: var(--font-mono); font-size: var(--am-fs-label); color: var(--ink-3); }
+  .am-ex-tab[aria-current="page"] .am-ex-tab-id { color: inherit; }
+  .am-ex .am-toolbar :is([data-am="scale-down"], [data-am="scale-up"], [data-am="copy"], .am-btn--reply, .am-btn--remark) { display: none; }
+
+  /* Canvas: the current level's diagram. */
+  .am-ex .am-toc, .am-ex .am-panel:not(.am-ex-current), .am-ex .am-panel-head, .am-ex .am-diagram-expand { display: none; }
+  .am-ex .am-steps { container-type: normal; margin: 0; }
+  .am-ex .am-steps-diagram {
+    position: fixed; z-index: 1; top: var(--ex-head-h, 56px); bottom: 0; inset-inline: 0 var(--ex-side); overflow: hidden; overflow: clip; background: var(--bg);
+    touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+  }
+  .am-ex .am-steps-diagram.am-ex-panning { cursor: grabbing; }
+  .am-ex .am-steps-diagram > figure {
+    position: absolute; top: 0; left: 0; margin: 0; overflow: visible; text-align: start; width: calc(var(--ex-vw, 600) * 1px); height: calc(var(--ex-vh, 400) * 1px);
+    transform-origin: 0 0; transform: translate(var(--ex-x, 0px), var(--ex-y, 0px)) scale(var(--ex-s, 1));
+  }
+  .am-ex .am-steps-diagram > figure > svg { display: block; width: calc(var(--ex-vw, 600) * 1px); height: calc(var(--ex-vh, 400) * 1px); max-width: none; min-width: 0 !important; }
+  .am-ex .am-ex-zoom { display: flex; gap: 6px; position: absolute; bottom: 12px; inset-inline-end: 12px; z-index: 2; cursor: default; }
+  .am-ex-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; padding: 0; }
+  .am-ex-btn[aria-disabled="true"] { opacity: .5; cursor: default; }
+  html[dir="rtl"] .am-ex-btn[data-ex="side"] svg { transform: scaleX(-1); }
+
+  /* Nodes: a click selects. The selected node and its neighbours stay at full strength, the rest dims; a dimmed node returns while hovered or focused. */
+  .am-ex .am-node { cursor: pointer; outline: none; }
+  .am-ex .am-node:focus-visible .am-node-shape { stroke: var(--accent); stroke-width: 3; }
+  .am-ex .am-node:hover .am-node-shape { stroke: var(--accent); }
+  .am-ex .am-node.am-ex-sel .am-node-shape { fill: var(--accent-bg); stroke: var(--accent); stroke-width: 2.5; }
+  .am-ex .am-node.am-ex-sel .am-node-text { fill: var(--accent); font-weight: 600; }
+  .am-ex g.am-ex-dim { opacity: .2; }
+  .am-ex .am-node.am-ex-dim:is(:hover, :focus) { opacity: 1; }
+  .am-ex g.am-ex-lit > .am-edge { stroke: var(--accent); stroke-width: 2; }
+  .am-ex .am-edge.am-step-edge { stroke-dasharray: none; stroke: inherit; animation: none; }
+  .am-ex g.am-ex-lit > .am-edge.am-step-edge { stroke: var(--accent); }
+  .am-ex .am-arrow--lit { fill: var(--accent); }
+
+  /* Sidebar. */
+  .am-ex .am-doc-layout {
+    position: fixed; z-index: 3; top: var(--ex-head-h, 56px); bottom: 0; inset-inline-end: 0; width: var(--ex-side); overflow-y: auto; padding: 14px 16px 28px;
+    background: var(--paper); border-inline-start: 1px solid var(--line);
+  }
+  .am-ex.am-ex-collapsed .am-ex-resizer { display: none; }
+  .am-ex.am-ex-collapsed .am-doc-layout { width: 0; padding: 0; border: 0; overflow: hidden; visibility: hidden; }
+  .am-ex.am-ex-collapsed .am-steps-diagram { visibility: visible; }
+  .am-ex .am-panel { background: none; border: 0; box-shadow: none; overflow: visible; }
+  .am-ex .am-panel-body { padding: 0; }
+  .am-ex .am-doc-body > .am-panel + .am-panel { margin-top: 0; }
+  .am-ex .am-doc-lead { margin: 0 0 14px; }
+  .am-ex .am-ex-has-sel .am-doc-lead, .am-ex .am-ex-has-sel .am-level-text { display: none; }
+  .am-ex .am-doc-lead { display: none; }
+  .am-ex .am-ex-first:not(.am-ex-has-sel) .am-doc-lead { display: block; }
+  .am-ex .am-steps-hint { display: none; }
+  .am-ex .am-steps--live .am-steps-bar { position: sticky; top: -14px; z-index: 1; margin: 0 -16px 10px; padding: 8px 16px; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .am-ex .am-steps-pair { display: block; }
+  .am-ex .am-steps-list--explain { display: flex; flex-direction: column; }
+  .am-ex .am-ex-list-head, .am-ex .am-ex-related-head { margin: 4px 0 6px; font: 600 var(--am-fs-small)/1.3 var(--font-sans); color: var(--ink-2); }
+  .am-ex .am-ex-list-head { display: block; }
+  .am-ex .am-ex-group { display: block; margin: 10px 0 2px; font: var(--am-fs-label)/1.3 var(--font-mono); color: var(--ink-3); text-transform: none; }
+  .am-ex .am-ex-split { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--line-2); }
+
+  .am-ex .am-ex-has-sel .am-ex-list-head, .am-ex .am-ex-has-sel .am-ex-group, .am-ex .am-ex-has-sel .am-steps-list > li:not(.am-ex-cur) { display: none; }
+  .am-ex .am-steps-details { display: none; margin-top: 8px; padding-inline-start: 0; }
+  .am-ex .am-steps-list > li.am-ex-cur .am-steps-details { display: block; }
+  .am-ex .am-ex-has-sel .am-ex-nodehead { display: block; }
+  .am-ex .am-ex-has-sel .am-ex-related:not(:empty) { display: block; margin-top: 16px; }
+  .am-ex .am-ex-has-sel .am-steps-list > li.am-ex-cur .am-steps-lead { display: none; }
+  .am-ex .am-ex-has-sel .am-steps--live .am-steps-entry { padding-inline: 0; border-inline-start-color: transparent; background: none; cursor: default; }
+  .am-ex .am-ex-has-sel .am-steps-list > li.am-ex-cur { margin: 0 0 8px; }
+  .am-ex-back {
+    font: var(--am-fs-small)/1 var(--font-sans); padding: 5px 9px; color: var(--ink-2); background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--radius); cursor: pointer;
+  }
+  .am-ex-back:hover { border-color: var(--ink-3); color: var(--ink); }
+  .am-ex-name { display: flex; align-items: center; gap: 8px; margin: 12px 0 2px; font-size: var(--am-fs-heading); line-height: 1.3; overflow-wrap: anywhere; }
+  .am-ex-sub { margin: 0 0 8px; color: var(--ink-2); font-size: var(--am-fs-text); }
+  .am-ex-num {
+    display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; min-width: 20px; height: 20px; padding: 0 4px; margin-inline-end: 6px;
+    border-radius: 50%; background: var(--ink); color: var(--paper); font: 600 var(--am-fs-label)/1 var(--font-sans);
+  }
+  .am-ex-name .am-ex-num { margin-inline-end: 0; }
+  .am-ex-rel {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; margin: 0 0 4px; padding: 6px 10px; text-align: start;
+    font: var(--am-fs-text)/1.35 var(--font-sans); color: var(--ink); background: transparent; border: 1px solid var(--line-2); border-radius: var(--radius); cursor: pointer;
+  }
+  .am-ex-rel:hover { border-color: var(--accent); background: var(--accent-bg); }
+  .am-ex-rel-name { display: flex; align-items: center; font-weight: 600; overflow-wrap: anywhere; }
+  .am-ex-rel-dir { font-size: var(--am-fs-small); color: var(--ink-2); overflow-wrap: anywhere; }
+
+  /* The edge of the sidebar: drag to resize, double-click to reset. */
+  .am-ex .am-ex-resizer { display: block; position: fixed; z-index: 4; top: var(--ex-head-h, 56px); bottom: 0; inset-inline-end: calc(var(--ex-side) - 4px); width: 8px; cursor: col-resize; touch-action: none; }
+  .am-ex-resizer:hover, .am-ex-resizer.am-ex-dragging { background: var(--accent-bg); }
+
+  /* A phone: the canvas above the sidebar, the tabs on their own row and scrolling sideways, the toolbar wrapping above the header. */
+  @media (max-width: 760px) {
+    .am-ex .am-toolbar { flex-wrap: wrap; overflow: visible; }
+    .am-ex .am-head { padding: calc(var(--ex-bar-h, 30px) + 24px) 12px 8px; gap: 6px 10px; }
+    .am-ex .am-head h1 { flex: 1 1 0; }
+    .am-ex .am-ex-play { order: 1; }
+    .am-ex .am-ex-tabs { order: 2; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .am-ex .am-ex-tabs::-webkit-scrollbar { display: none; }
+    .am-ex .am-steps-diagram { inset-inline: 0; bottom: auto; height: var(--ex-canvas-h); }
+    .am-ex.am-ex-collapsed .am-steps-diagram { bottom: 0; height: auto; }
+    .am-ex .am-doc-layout { top: calc(var(--ex-head-h, 56px) + var(--ex-canvas-h)); inset-inline: 0; width: auto; border-inline-start: 0; border-top: 1px solid var(--line); padding-inline: 12px; }
+    .am-ex .am-ex-resizer { display: none; }
+    .am-ex .am-steps--live .am-steps-bar { margin-inline: -12px; padding-inline: 12px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .am-ex .am-steps-diagram > figure.am-ex-glide { transition: transform .28s ease; }
+    .am-ex .am-node, .am-ex g.am-ex-dim, .am-ex g.am-ex-lit > .am-edge { transition: opacity .15s ease; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .am-ex *, .am-ex *::before, .am-ex *::after { transition: none !important; animation: none !important; }
+  }
+}
+`;
+var EXPLORER_JS = "// Explorer pages (src/explorer.js): the arrow keys and Esc pressed inside a step's details belong to what has the focus there (a link, an ask\n// option, a table), not to the steps block around them (src/runtime/steps.js). The key stops here, after the target has handled it, so its\n// default action still runs.\n(() => {\n  for (const details of document.querySelectorAll('.am-steps-details')) {\n    details.addEventListener('keydown', (e) => {\n      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Escape') e.stopPropagation();\n    });\n  }\n})();\n(() => {\n// The numbers of the explorer view (zoom limits, fit, pan, the order of the item list, the neighbours of a node). Plain functions, so a test imports\n// them; compose.js drops the `export` keyword and puts them in front of the explorer view in one function scope of the page script.\nconst ZOOM_MIN = 0.2;\nconst ZOOM_MAX = 6;\nconst TEXT_MIN = 11;\nconst LIST_STRIDE = 100000;\n\nconst clampZoom = (scale) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, scale));\n\n// A diagram of vw x vh in a frame of w x h with pad around it: the scale that shows all of it, never above 1 and never below the one that keeps\n// its text (text px at scale 1) at TEXT_MIN. A diagram that does not fit at that scale starts at the pad on the start side and the reader pans.\nfunction fitView({ vw, vh, w, h, pad, text, rtl = false }) {\n  const floor = Math.max(ZOOM_MIN, TEXT_MIN / text);\n  const scale = clampZoom(Math.max(floor, Math.min((w - 2 * pad) / vw, (h - 2 * pad) / vh, 1)));\n  const [cw, ch] = [vw * scale, vh * scale];\n  const x = cw <= w - 2 * pad ? (w - cw) / 2 : rtl ? w - pad - cw : pad;\n  const y = ch <= h - 2 * pad ? (h - ch) / 2 : pad;\n  return { scale, x, y };\n}\n\n// Zoom to `next` (kept inside the limits) with the point (px, py) of the frame staying where it is.\nfunction zoomAt(view, next, px, py) {\n  const scale = clampZoom(next);\n  const r = scale / view.scale;\n  return { scale, x: px - (px - view.x) * r, y: py - (py - view.y) * r };\n}\n\n// Move the view the least that brings `box` (in frame coordinates) inside the frame with `inset` around it; a box larger than the room\n// lines up with its near edge.\nfunction panInto(view, box, frame, inset) {\n  const move = (lo, hi, size, near, far) => {\n    if (hi - lo > size - near - far || lo < near) return near - lo;\n    return hi > size - far ? size - far - hi : 0;\n  };\n  return { ...view, x: view.x + move(box.left, box.right, frame.w, inset.left, inset.right), y: view.y + move(box.top, box.bottom, frame.h, inset.top, inset.bottom) };\n}\n\n// The item list shows the steps under a heading for each flow group. groups is the group of each step, in step order (undefined for a step\n// outside every group). Groups come in the order of their first step, the steps of a group keep their order, steps outside every group come\n// last. order is a CSS `order` for each step, headings one for each group, split the step that opens the part outside every group (-1: none).\nfunction listOrder(groups) {\n  const names = [...new Set(groups.filter(Boolean))];\n  const rank = (g) => (g ? names.indexOf(g) : names.length);\n  return {\n    order: groups.map((g, i) => rank(g) * LIST_STRIDE + i + 1),\n    headings: names.map((name, r) => ({ name, order: r * LIST_STRIDE })),\n    split: names.length ? groups.findIndex((g) => !g) : -1,\n  };\n}\n\n// edges: { from, to, both, label } by node name. A neighbour comes once for each edge, marked as coming in, going out or both ways.\nfunction neighbours(edges, key) {\n  const found = [];\n  for (const e of edges) {\n    if (e.from === e.to) continue;\n    if (e.from === key) found.push({ key: e.to, dir: e.both ? 'both' : 'out', label: e.label });\n    else if (e.to === key) found.push({ key: e.from, dir: e.both ? 'both' : 'in', label: e.label });\n  }\n  return found;\n}\n\n// The nodes that stay at full strength with `key` selected: the node and its neighbours.\nconst litNodes = (edges, key) => new Set([key, ...neighbours(edges, key).map((n) => n.key)]);\n\n// Same class as HAN_KANA in src/svg/text.js, which wraps Han and Kana between characters and other text at a space.\n// Written as code points: the compatibility ideograph U+F900 looks the same as U+8C48, which would take in Hangul.\nconst HAN_KANA = /[\\u2E80-\\u9FFF\\uF900-\\uFAFF\\uFE30-\\uFE4F\\uFF00-\\uFFEF\\u3000-\\u303F]/;\nconst joinLines = (lines) => lines\n  .map((line) => line.trim())\n  .filter(Boolean)\n  .reduce((out, line) => (!out ? line : HAN_KANA.test(out.at(-1)) || HAN_KANA.test(line[0]) ? out + line : `${out} ${line}`), '');\n\n// Not a module: compose.js puts it after explorer-math.js, inside one function scope with explorer-view.js.\n// The canvas of one level: the frame (.am-steps-diagram) clips the figure, and the view (--ex-x, --ex-y, --ex-s) moves and scales it. The numbers are in explorer-math.js.\nconst REVEAL_INSET = { left: 24, top: 24, right: 24, bottom: 64 };\nconst ZOOM_STEP = 1.25;\nconst DRAG_PX = 4;\nconst SVG_NS = 'http://www.w3.org/2000/svg';\nconst inExplorer = () => document.documentElement.classList.contains('am-ex');\n\nconst icon = (paths) => {\n  const svg = document.createElementNS(SVG_NS, 'svg');\n  svg.setAttribute('viewBox', '0 0 16 16');\n  svg.setAttribute('width', '14');\n  svg.setAttribute('height', '14');\n  svg.setAttribute('aria-hidden', 'true');\n  svg.setAttribute('fill', 'none');\n  svg.setAttribute('stroke', 'currentColor');\n  svg.setAttribute('stroke-width', '1.6');\n  svg.setAttribute('stroke-linecap', 'round');\n  svg.innerHTML = paths;\n  return svg;\n};\nconst ICONS = {\n  plus: '<path d=\"M3 8h10M8 3v10\"/>',\n  minus: '<path d=\"M3 8h10\"/>',\n  fit: '<path d=\"M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10\"/>',\n  side: '<rect x=\"2\" y=\"3\" width=\"12\" height=\"10\" rx=\"1.5\"/><path d=\"M10 3v10\"/>',\n};\n\nfunction createCanvas(frame, { labels, reduced, rtl, onSide }) {\n  const stage = frame.querySelector(':scope > figure');\n  const svg = stage.querySelector(':scope > svg');\n  const box = svg.viewBox.baseVal;\n  const sample = svg.querySelector('.am-node-text');\n  let view = { scale: 1, x: 0, y: 0 };\n  let fitted = true;\n  frame.style.setProperty('--ex-vw', box.width);\n  frame.style.setProperty('--ex-vh', box.height);\n\n  const size = () => ({ w: frame.clientWidth, h: frame.clientHeight });\n  const buttons = {};\n  const apply = () => {\n    stage.style.setProperty('--ex-x', `${view.x}px`);\n    stage.style.setProperty('--ex-y', `${view.y}px`);\n    stage.style.setProperty('--ex-s', String(view.scale));\n    buttons.out?.setAttribute('aria-disabled', String(view.scale <= ZOOM_MIN + 1e-6));\n    buttons.in?.setAttribute('aria-disabled', String(view.scale >= ZOOM_MAX - 1e-6));\n  };\n  const set = (next, glide = false) => {\n    view = next;\n    if (glide && !reduced()) {\n      stage.classList.add('am-ex-glide');\n      clearTimeout(set.timer);\n      set.timer = setTimeout(() => stage.classList.remove('am-ex-glide'), 400);\n    } else {\n      stage.classList.remove('am-ex-glide');\n    }\n    apply();\n  };\n\n  const fit = () => {\n    const { w, h } = size();\n    if (!w || !h) return;\n    const text = parseFloat(getComputedStyle(sample ?? svg).fontSize) || 13;\n    fitted = true;\n    set(fitView({ vw: box.width, vh: box.height, w, h: Math.max(1, h - 36), pad: 28, text, rtl: rtl() }));\n  };\n  const zoom = (next, px, py) => {\n    const to = zoomAt(view, next, px, py);\n    if (to.scale === view.scale) return;\n    fitted = false;\n    set(to);\n  };\n  const zoomBy = (factor) => {\n    const { w, h } = size();\n    zoom(view.scale * factor, w / 2, h / 2);\n  };\n  const reveal = (node) => {\n    const b = node.getBBox();\n    const left = view.x + b.x * view.scale;\n    const top = view.y + b.y * view.scale;\n    const to = panInto(view, { left, top, right: left + b.width * view.scale, bottom: top + b.height * view.scale }, size(), REVEAL_INSET);\n    if (to.x === view.x && to.y === view.y) return;\n    fitted = false;\n    set(to, true);\n  };\n\n  const tool = (name, label, paths, run) => {\n    const b = document.createElement('button');\n    b.type = 'button';\n    b.className = 'am-btn am-ex-btn';\n    b.dataset.ex = name;\n    b.title = label;\n    b.setAttribute('aria-label', label);\n    b.append(icon(paths));\n    b.addEventListener('click', (e) => {\n      if (b.getAttribute('aria-disabled') === 'true') return;\n      run(e);\n    });\n    buttons[name] = b;\n    return b;\n  };\n  const bar = document.createElement('div');\n  bar.className = 'am-ex-zoom';\n  bar.dataset.exportSkip = '';\n  bar.setAttribute('role', 'group');\n  bar.append(\n    tool('out', labels.zoomOut, ICONS.minus, () => zoomBy(1 / ZOOM_STEP)),\n    tool('in', labels.zoomIn, ICONS.plus, () => zoomBy(ZOOM_STEP)),\n    tool('fit', labels.fit, ICONS.fit, fit),\n    tool('side', labels.collapse, ICONS.side, onSide),\n  );\n  bar.querySelector('[data-ex=\"side\"]').setAttribute('aria-expanded', 'true');\n  frame.append(bar);\n\n  frame.addEventListener('wheel', (e) => {\n    if (!inExplorer()) return;\n    e.preventDefault();\n    const rect = frame.getBoundingClientRect();\n    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;\n    zoom(view.scale * Math.exp(-Math.max(-200, Math.min(200, dy)) * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX - rect.left, e.clientY - rect.top);\n  }, { passive: false });\n\n  const pointers = new Map();\n  let drag = null;\n  let pinch = null;\n  const at = (e) => {\n    const rect = frame.getBoundingClientRect();\n    return { x: e.clientX - rect.left, y: e.clientY - rect.top };\n  };\n  const spread = () => {\n    const [a, b] = [...pointers.values()];\n    return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };\n  };\n  frame.addEventListener('pointerdown', (e) => {\n    if (!inExplorer() || e.button !== 0 || e.target.closest('.am-ex-zoom')) return;\n    pointers.set(e.pointerId, at(e));\n    if (pointers.size === 1) {\n      drag = { id: e.pointerId, from: at(e), view, moving: false };\n    } else if (pointers.size === 2) {\n      drag = null;\n      pinch = { ...spread(), view };\n    }\n  });\n  frame.addEventListener('pointermove', (e) => {\n    if (!pointers.has(e.pointerId)) return;\n    if (e.pointerType === 'mouse' && (e.buttons & 1) === 0) {\n      release(e);\n      return;\n    }\n    pointers.set(e.pointerId, at(e));\n    if (pinch && pointers.size === 2) {\n      const now = spread();\n      const scale = clampZoom(pinch.view.scale * (now.d / pinch.d));\n      const [cx, cy] = [(pinch.x - pinch.view.x) / pinch.view.scale, (pinch.y - pinch.view.y) / pinch.view.scale];\n      fitted = false;\n      set({ scale, x: now.x - cx * scale, y: now.y - cy * scale });\n    } else if (drag && e.pointerId === drag.id) {\n      const now = at(e);\n      const [dx, dy] = [now.x - drag.from.x, now.y - drag.from.y];\n      if (!drag.moving && Math.hypot(dx, dy) > DRAG_PX) {\n        drag.moving = true;\n        frame.setPointerCapture(e.pointerId);\n        frame.classList.add('am-ex-panning');\n      }\n      if (drag.moving) {\n        fitted = false;\n        set({ ...drag.view, x: drag.view.x + dx, y: drag.view.y + dy });\n      }\n    }\n  });\n  const release = (e) => {\n    if (!pointers.delete(e.pointerId)) return;\n    if (pointers.size < 2) pinch = null;\n    if (pointers.size === 0) {\n      drag = null;\n      frame.classList.remove('am-ex-panning');\n    }\n  };\n  frame.addEventListener('pointerup', release);\n  frame.addEventListener('pointercancel', release);\n  frame.addEventListener('dblclick', (e) => {\n    if (inExplorer() && !e.target.closest('.am-node, .am-ex-zoom')) fit();\n  });\n  frame.addEventListener('focusin', (e) => {\n    const target = e.target.closest?.('g.am-node');\n    if (target && inExplorer() && e.target.matches(':focus-visible')) reveal(target);\n  });\n\n  new ResizeObserver(() => { if (fitted && inExplorer()) fit(); }).observe(frame);\n  return { fit, reveal, zoomBy, scale: () => view.scale, buttons };\n}\n\n// Not a module: compose.js puts it after explorer-math.js and explorer-canvas.js, inside one function scope.\n// The explorer view of an explorer page: a second layout of the Document view's elements. The class am-ex on the root turns it on; a level's\n// diagram becomes the canvas, and the level's text, step bar and list become the sidebar. src/runtime/steps.js keeps the steps: this script\n// drives it through its own controls (an entry, the Previous and Next buttons, Esc) and follows what it selects.\nconst main = document.querySelector('main.am-explorer');\nif (main) {\n  const root = document.documentElement;\n  const labels = JSON.parse(main.dataset.ex);\n  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;\n  const rtl = () => getComputedStyle(root).direction === 'rtl';\n  const fill = (text, values) => text.replace(/\\{(\\w+)\\}/g, (m, key) => (key in values ? String(values[key]) : m));\n  const make = (tag, cls, text) => {\n    const node = document.createElement(tag);\n    node.className = cls;\n    node.dataset.exportSkip = '';\n    if (text != null) node.textContent = text;\n    return node;\n  };\n  const button = (cls, text) => Object.assign(make('button', cls, text), { type: 'button' });\n\n  const head = main.querySelector('.am-head');\n  const toolbar = document.querySelector('.am-toolbar');\n  const layout = main.querySelector('.am-doc-layout');\n\n  function initLevel(panel) {\n    const steps = panel.querySelector('.am-steps');\n    const frame = steps.querySelector('.am-steps-diagram');\n    const list = steps.querySelector('.am-steps-list');\n    const svg = frame.querySelector('figure > svg');\n    const nodes = new Map([...svg.querySelectorAll('g.am-node[data-key]')].map((g) => [g.dataset.key, g]));\n    const edges = [...svg.querySelectorAll('g[data-from]')].map((el) => ({\n      el,\n      from: el.dataset.from,\n      to: el.dataset.to,\n      both: el.querySelector('.am-edge')?.hasAttribute('marker-start') ?? false,\n      label: joinLines([...el.querySelectorAll('.am-edge-label text')].map((line) => line.textContent)),\n    }));\n    const items = [...list.querySelectorAll(':scope > li[data-item]')];\n    const keys = items.map((_, i) => svg.querySelector(`g.am-node[data-link=\"${i}\"]`)?.dataset.key);\n    for (const marker of svg.querySelectorAll('defs marker')) {\n      const lit = marker.cloneNode(true);\n      lit.id = `${marker.id}-lit`;\n      lit.querySelector('path')?.classList.add('am-arrow--lit');\n      marker.after(lit);\n    }\n    const level = {\n      id: panel.dataset.level,\n      title: panel.querySelector('.am-panel-head h2')?.textContent ?? panel.dataset.level,\n      panel,\n      steps,\n      frame,\n      list,\n      nodes,\n      edges,\n      items,\n      keys,\n      entries: items.map((li) => li.querySelector('.am-steps-entry')),\n      stepOf: new Map(keys.map((key, i) => [key, i])),\n      currentStep: () => {\n        const on = list.querySelector('.am-steps-entry.am-step-current');\n        return on ? Number(on.dataset.link) : -1;\n      },\n      listHead: make('h3', 'am-ex-list-head', labels.items),\n      nodeHead: make('div', 'am-ex-nodehead'),\n      related: make('div', 'am-ex-related'),\n      back: button('am-ex-back', labels.back),\n    };\n    level.nameEl = make('h3', 'am-ex-name');\n    level.nameEl.tabIndex = -1;\n    level.listHead.tabIndex = -1;\n    level.subEl = make('p', 'am-ex-sub');\n    level.nodeHead.append(level.back, level.nameEl, level.subEl);\n    list.before(level.listHead, level.nodeHead);\n    list.after(level.related);\n    arrange(level);\n    level.canvas = createCanvas(frame, { labels, reduced, rtl, onSide: toggleSide });\n    return level;\n  }\n\n  function arrange(level) {\n    const plan = listOrder(level.items.map((li) => li.dataset.group));\n    level.items.forEach((li, i) => {\n      li.style.order = plan.order[i];\n      li.classList.toggle('am-ex-split', i === plan.split);\n    });\n    for (const h of plan.headings) {\n      const li = make('li', 'am-ex-group', h.name);\n      li.setAttribute('aria-hidden', 'true');\n      li.style.order = h.order;\n      level.list.append(li);\n    }\n  }\n\n  const levels = [...main.querySelectorAll('section.am-panel[data-level]')].map(initLevel);\n  let current = levels[0];\n  let sel = null;\n  let timer = null;\n  let playAt = 0;\n\n  const live = make('div', 'am-visually-hidden');\n  live.setAttribute('aria-live', 'polite');\n  main.append(live);\n\n  const tabs = make('nav', 'am-ex-tabs');\n  tabs.setAttribute('aria-label', labels.levels);\n  for (const level of levels) {\n    level.tab = button('am-ex-tab');\n    level.tab.append(make('span', 'am-ex-tab-id', level.id), level.title);\n    level.tab.addEventListener('click', () => openLevel(level));\n    tabs.append(level.tab);\n  }\n  const play = button('am-btn am-ex-play', labels.play);\n  const view = button('am-btn');\n  view.dataset.am = 'view';\n  head.append(tabs, play);\n  toolbar.append(view);\n\n  const resizer = make('div', 'am-ex-resizer');\n  resizer.setAttribute('role', 'separator');\n  resizer.setAttribute('aria-orientation', 'vertical');\n  resizer.setAttribute('aria-label', labels.resize);\n  resizer.tabIndex = 0;\n  main.append(resizer);\n\n  const paint = () => {\n    const level = current;\n    const lit = sel == null ? null : litNodes(level.edges, sel);\n    for (const [key, node] of level.nodes) {\n      node.classList.toggle('am-ex-sel', key === sel);\n      node.classList.toggle('am-ex-dim', lit != null && !lit.has(key));\n      if (key === sel) node.setAttribute('aria-current', 'true');\n      else node.removeAttribute('aria-current');\n    }\n    for (const edge of level.edges) {\n      const on = lit != null && lit.has(edge.from) && lit.has(edge.to);\n      edge.el.classList.toggle('am-ex-dim', lit != null && !on);\n      edge.el.classList.toggle('am-ex-lit', on);\n      for (const path of edge.el.querySelectorAll('.am-edge')) {\n        for (const attr of ['marker-start', 'marker-end']) {\n          const value = path.getAttribute(attr);\n          if (value) path.setAttribute(attr, on ? value.replace(/(-lit)?\\)$/, '-lit)') : value.replace(/-lit\\)$/, ')'));\n        }\n      }\n    }\n    main.classList.toggle('am-ex-has-sel', sel != null);\n    main.classList.toggle('am-ex-first', current === levels[0]);\n    const step = sel == null ? -1 : level.stepOf.get(sel) ?? -1;\n    level.items.forEach((li, i) => li.classList.toggle('am-ex-cur', i === step));\n    if (sel != null) fillNode(level, step);\n  };\n\n  function fillNode(level, step) {\n    const node = level.nodes.get(sel);\n    level.nameEl.replaceChildren();\n    if (step >= 0) level.nameEl.append(make('span', 'am-ex-num', String(step + 1)));\n    level.nameEl.append(sel);\n    const sub = joinLines([...node.querySelectorAll('.am-node-sub')].map((line) => line.textContent));\n    level.subEl.textContent = sub;\n    level.subEl.hidden = !sub;\n    const near = neighbours(level.edges, sel);\n    const rows = near.map((n) => {\n      const mark = { in: rtl() ? '\u2192' : '\u2190', out: rtl() ? '\u2190' : '\u2192', both: '\u2194' }[n.dir];\n      const word = { in: labels.incoming, out: labels.outgoing, both: labels.twoWay }[n.dir];\n      const row = button('am-ex-rel');\n      row.dataset.key = n.key;\n      row.dataset.dir = n.dir;\n      row.setAttribute('aria-label', `${n.key}, ${word}${n.label ? `: ${n.label}` : ''}`);\n      const name = make('span', 'am-ex-rel-name', n.key);\n      const n1 = level.stepOf.get(n.key);\n      if (n1 != null) name.prepend(make('span', 'am-ex-num', String(n1 + 1)));\n      row.append(name, make('span', 'am-ex-rel-dir', `${mark} ${word}${n.label ? ` \xB7 ${n.label}` : ''}`));\n      row.addEventListener('click', () => {\n        select(n.key);\n        level.nameEl.focus({ preventScroll: true });\n      });\n      return row;\n    });\n    level.related.replaceChildren(...(rows.length ? [make('h4', 'am-ex-related-head', labels.related), ...rows] : []));\n  }\n\n  let driving = false;\n  const driveSteps = (level, i) => {\n    if (i === level.currentStep()) return;\n    driving = true;\n    if (i < 0) level.steps.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));\n    else level.entries[i].click();\n    driving = false;\n  };\n\n  function select(key, { drive = true, announce = true } = {}) {\n    const level = current;\n    const next = key != null && level.nodes.has(key) ? key : null;\n    const moved = next !== sel;\n    const was = sel;\n    sel = next;\n    if (drive) driveSteps(level, next == null ? -1 : level.stepOf.get(next) ?? -1);\n    paint();\n    if (!moved) return;\n    layout.scrollTop = 0;\n    if (next != null) level.canvas.reveal(level.nodes.get(next));\n    if (!announce) return;\n    const quiet = (next ?? was) != null && level.stepOf.has(next ?? was);\n    if (next != null) live.textContent = quiet ? '' : fill(labels.selected, { name: next });\n    else live.textContent = quiet ? '' : labels.cleared;\n  }\n\n  function openLevel(level) {\n    if (level === current) return;\n    stopPlay();\n    current.panel.classList.remove('am-ex-current');\n    select(null, { announce: false });\n    live.textContent = '';\n    current = level;\n    sel = level.keys[level.currentStep()] ?? null;\n    level.panel.classList.add('am-ex-current');\n    for (const l of levels) {\n      if (l === level) l.tab.setAttribute('aria-current', 'page');\n      else l.tab.removeAttribute('aria-current');\n    }\n    paint();\n    layout.scrollTop = 0;\n    level.canvas.fit();\n    if (sel != null) level.canvas.reveal(level.nodes.get(sel));\n  }\n\n  for (const level of levels) {\n    level.frame.addEventListener('click', (e) => {\n      const node = e.target.closest('g.am-node[data-key]');\n      if (node && level === current) select(node.dataset.key);\n    });\n    level.frame.addEventListener('keydown', (e) => {\n      const node = e.target.closest?.('g.am-node[data-key]');\n      if (!node || (e.key !== 'Enter' && e.key !== ' ') || e.altKey || e.ctrlKey || e.metaKey) return;\n      e.preventDefault();\n      select(node.dataset.key);\n    });\n    level.back.addEventListener('click', () => {\n      const step = sel == null ? undefined : level.stepOf.get(sel);\n      select(null);\n      layout.scrollTop = 0;\n      (step == null ? level.listHead : level.entries[step]).focus({ preventScroll: true });\n    });\n    new MutationObserver(() => {\n      if (level !== current) return;\n      const step = level.currentStep();\n      if (step >= 0) {\n        if (level.keys[step] !== sel) select(level.keys[step], { drive: false });\n      } else if (sel != null && level.stepOf.has(sel)) {\n        select(null, { drive: false });\n      }\n    }).observe(level.list, { subtree: true, attributes: true, attributeFilter: ['class'] });\n  }\n\n  function stopPlay() {\n    clearInterval(timer);\n    timer = null;\n    play.textContent = labels.play;\n  }\n  function tick() {\n    select(current.keys[playAt]);\n    playAt += 1;\n    if (playAt >= current.keys.length) stopPlay();\n  }\n  play.addEventListener('click', () => {\n    if (timer != null) return stopPlay();\n    if (!current.keys.length) return;\n    playAt = 0;\n    play.textContent = labels.stop;\n    timer = setInterval(tick, 1600);\n    tick();\n  });\n  const touched = (e) => {\n    if (timer != null && e.isTrusted && !play.contains(e.target)) stopPlay();\n  };\n  document.addEventListener('pointerdown', touched, true);\n  document.addEventListener('keydown', touched, true);\n\n  document.addEventListener('keydown', (e) => {\n    if (driving || !root.classList.contains('am-ex') || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;\n    if (e.target.closest?.('input, textarea, select')) return;\n    if (e.key === 'Escape') {\n      if (sel != null) select(null);\n    } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {\n      const forward = (e.key === 'ArrowRight') !== rtl();\n      current.steps.querySelector(`.am-steps-bar [data-steps=\"${forward ? 'next' : 'prev'}\"]`)?.click();\n      e.preventDefault();\n    }\n  });\n\n  const SIDE_MIN = 240;\n  const sideMax = () => Math.max(SIDE_MIN, Math.min(640, innerWidth - 280));\n  const setSide = (px) => {\n    root.style.setProperty('--ex-side', `${Math.round(Math.min(sideMax(), Math.max(SIDE_MIN, px)))}px`);\n  };\n  function toggleSide() {\n    const collapsed = root.classList.toggle('am-ex-collapsed');\n    for (const level of levels) {\n      const b = level.canvas.buttons.side;\n      b.setAttribute('aria-expanded', String(!collapsed));\n      b.title = collapsed ? labels.expand : labels.collapse;\n      b.setAttribute('aria-label', b.title);\n    }\n  }\n  resizer.addEventListener('pointerdown', (e) => {\n    if (e.button !== 0) return;\n    resizer.setPointerCapture(e.pointerId);\n    resizer.classList.add('am-ex-dragging');\n  });\n  resizer.addEventListener('pointermove', (e) => {\n    if (resizer.hasPointerCapture(e.pointerId)) setSide(rtl() ? e.clientX : innerWidth - e.clientX);\n  });\n  resizer.addEventListener('pointerup', (e) => {\n    resizer.releasePointerCapture(e.pointerId);\n    resizer.classList.remove('am-ex-dragging');\n  });\n  resizer.addEventListener('dblclick', () => root.style.removeProperty('--ex-side'));\n  resizer.addEventListener('keydown', (e) => {\n    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;\n    e.preventDefault();\n    const now = layout.getBoundingClientRect().width;\n    setSide(now + ((e.key === 'ArrowLeft') !== rtl() ? 24 : -24));\n  });\n\n  function setView(on) {\n    root.classList.toggle('am-ex', on);\n    view.textContent = on ? labels.documentView : labels.explorerView;\n    for (const level of levels) {\n      for (const [key, node] of level.nodes) {\n        if (node.hasAttribute('data-link')) continue;\n        if (on) {\n          node.tabIndex = 0;\n          node.setAttribute('role', 'button');\n          node.setAttribute('aria-label', key);\n        } else {\n          for (const attr of ['tabindex', 'role', 'aria-label']) node.removeAttribute(attr);\n        }\n      }\n    }\n    if (!on) stopPlay();\n  }\n  view.addEventListener('click', () => setView(!root.classList.contains('am-ex')));\n\n  const exportMenu = document.getElementById('am-export');\n  const exportButton = document.querySelector('[data-am=\"export\"]');\n  if (exportMenu && exportButton) {\n    let suspended = false;\n    const resume = () => {\n      if (!suspended || exportButton.hasAttribute('aria-busy')) return;\n      suspended = false;\n      setView(true);\n    };\n    exportMenu.addEventListener('click', (e) => {\n      const item = e.target.closest('[data-export=\"copy\"], [data-export=\"download\"]');\n      if (!item || item.getAttribute('aria-disabled') === 'true' || !root.classList.contains('am-ex')) return;\n      suspended = true;\n      setView(false);\n      setTimeout(resume, 400);\n    }, true);\n    new MutationObserver(resume).observe(exportButton, { attributes: true, attributeFilter: ['aria-busy'] });\n  }\n\n  const measure = () => {\n    const bar = toolbar.getBoundingClientRect();\n    root.style.setProperty('--ex-bar-w', `${Math.ceil(bar.width)}px`);\n    root.style.setProperty('--ex-bar-h', `${Math.ceil(bar.height)}px`);\n    root.style.setProperty('--ex-head-h', `${Math.ceil(head.getBoundingClientRect().height)}px`);\n  };\n  const sizes = new ResizeObserver(measure);\n  sizes.observe(head, { box: 'border-box' });\n  sizes.observe(toolbar);\n\n  current.panel.classList.add('am-ex-current');\n  current.tab.setAttribute('aria-current', 'page');\n  setView(true);\n  paint();\n  measure();\n}\n})();\n";
 var UPDATE_CSS = "/* New-version button and popover (src/render.js adds this file only to a page that has the button). The popover sits under the\n   toolbar and stays hidden unless open, so a browser without native popovers never shows it. */\n.am-btn--update { color: var(--ok); border-color: var(--ok); white-space: nowrap; }\n.am-update { display: none; }\n.am-update:popover-open {\n  display: block; position: fixed; inset-block: 52px auto; inset-inline: auto 12px; margin: 0; width: min(380px, calc(100vw - 24px));\n  padding: 14px 16px; font-size: var(--am-fs-text); color: var(--ink); background: var(--paper);\n  border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(0,0,0,.25);\n}\n.am-update p { margin: 0 0 8px; }\n.am-update-title { font-weight: 600; color: var(--ok); }\n.am-update-label { color: var(--ink-2); font-size: var(--am-fs-small); }\n.am-update-notes { margin: 0 0 12px; padding-inline-start: 18px; }\n.am-update-notes li { margin: 2px 0; }\n.am-update-notes code { font-size: var(--am-fs-small); }\n.am-update-row { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }\n.am-update-row > :first-child {\n  flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: var(--am-fs-small); padding: 6px 8px;\n  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);\n}\n.am-update a { color: var(--accent); font-size: var(--am-fs-small); }\n/* A phone has no room for the words: the button keeps only its dot, and its aria-label still names the version. */\n@media (max-width: 760px) {\n  .am-btn--update .am-update-text { display: none; }\n}\n@media print {\n  .am-update { display: none !important; }\n}\n";
 var UPDATE_JS = `// Pages with a new-version button only: src/render.js adds this script after the page script.
 // The button shows where the browser has native popovers (they open and close the popover with no script). A page that am serve
@@ -1715,7 +1870,8 @@ var zh_default = {
     chart: { name: "\u56FE\u8868", data: "\u6570\u636E", value: "\u6570\u503C", share: "\u5360\u6BD4" },
     api: { path: "\u8DEF\u5F84\u53C2\u6570", query: "\u67E5\u8BE2\u53C2\u6570", headers: "\u8BF7\u6C42\u5934", request: "\u8BF7\u6C42", response: "\u54CD\u5E94", field: "\u5B57\u6BB5", type: "\u7C7B\u578B", description: "\u8BF4\u660E", requirement: "\u5FC5\u586B\u6027", required: "\u5FC5\u586B", optional: "\u53EF\u9009" },
     table: { filter: "\u7B5B\u9009\u8868\u683C" },
-    steps: { prev: "\u2190 \u4E0A\u4E00\u6B65", next: "\u4E0B\u4E00\u6B65 \u2192", count: "\u7B2C {n} \u6B65\uFF0C\u5171 {m} \u6B65\uFF1A{item}", hint: "\u70B9\u8282\u70B9\u6216\u884C\u53F7\uFF1B\u2190 \u2192 \u5207\u6362\uFF0CEsc \u53D6\u6D88", hintExplain: "\u70B9\u8282\u70B9\u6216\u8BB2\u89E3\uFF1B\u2190 \u2192 \u5207\u6362\uFF0CEsc \u53D6\u6D88", bar: "\u6B65\u9AA4\u63A7\u5236", idle: "\u5171 {m} \u6B65", node: "\u7B2C {n} \u6B65\uFF1A{item}", list: "\u6B65\u9AA4", line: "\u7B2C {n} \u884C", lines: "\u7B2C {from}-{to} \u884C" }
+    steps: { prev: "\u2190 \u4E0A\u4E00\u6B65", next: "\u4E0B\u4E00\u6B65 \u2192", count: "\u7B2C {n} \u6B65\uFF0C\u5171 {m} \u6B65\uFF1A{item}", hint: "\u70B9\u8282\u70B9\u6216\u884C\u53F7\uFF1B\u2190 \u2192 \u5207\u6362\uFF0CEsc \u53D6\u6D88", hintExplain: "\u70B9\u8282\u70B9\u6216\u8BB2\u89E3\uFF1B\u2190 \u2192 \u5207\u6362\uFF0CEsc \u53D6\u6D88", bar: "\u6B65\u9AA4\u63A7\u5236", idle: "\u5171 {m} \u6B65", node: "\u7B2C {n} \u6B65\uFF1A{item}", list: "\u6B65\u9AA4", line: "\u7B2C {n} \u884C", lines: "\u7B2C {from}-{to} \u884C" },
+    explorer: { play: "\u64AD\u653E", stop: "\u505C\u6B62", documentView: "\u6587\u6863\u89C6\u56FE", explorerView: "\u6D4F\u89C8\u89C6\u56FE", related: "\u76F8\u5173\u8282\u70B9", items: "\u6761\u76EE", back: "\u8FD4\u56DE\u5217\u8868", incoming: "\u6D41\u5165", outgoing: "\u6D41\u51FA", twoWay: "\u53CC\u5411", zoomIn: "\u653E\u5927", zoomOut: "\u7F29\u5C0F", fit: "\u9002\u5E94\u7A97\u53E3", collapse: "\u6536\u8D77\u4FA7\u680F", expand: "\u5C55\u5F00\u4FA7\u680F", resize: "\u8C03\u6574\u4FA7\u680F\u5BBD\u5EA6", selected: "\u5DF2\u9009\u4E2D\uFF1A{name}", cleared: "\u5DF2\u53D6\u6D88\u9009\u62E9" }
   },
   videoUi: {
     play: "\u64AD\u653E",
@@ -1818,7 +1974,8 @@ var zh_Hant_default = {
     chart: { name: "\u5716\u8868", data: "\u8CC7\u6599", value: "\u6578\u503C", share: "\u5360\u6BD4" },
     api: { path: "\u8DEF\u5F91\u53C3\u6578", query: "\u67E5\u8A62\u53C3\u6578", headers: "\u8ACB\u6C42\u6A19\u982D", request: "\u8ACB\u6C42", response: "\u56DE\u61C9", field: "\u6B04\u4F4D", type: "\u578B\u5225", description: "\u8AAA\u660E", requirement: "\u5FC5\u586B\u6027", required: "\u5FC5\u586B", optional: "\u9078\u586B" },
     table: { filter: "\u7BE9\u9078\u8868\u683C" },
-    steps: { prev: "\u2190 \u4E0A\u4E00\u6B65", next: "\u4E0B\u4E00\u6B65 \u2192", count: "\u7B2C {n} \u6B65\uFF0C\u5171 {m} \u6B65\uFF1A{item}", hint: "\u9EDE\u7BC0\u9EDE\u6216\u884C\u865F\uFF1B\u2190 \u2192 \u5207\u63DB\uFF0CEsc \u53D6\u6D88", hintExplain: "\u9EDE\u7BC0\u9EDE\u6216\u8B1B\u89E3\uFF1B\u2190 \u2192 \u5207\u63DB\uFF0CEsc \u53D6\u6D88", bar: "\u6B65\u9A5F\u63A7\u5236", idle: "\u5171 {m} \u6B65", node: "\u7B2C {n} \u6B65\uFF1A{item}", list: "\u6B65\u9A5F", line: "\u7B2C {n} \u884C", lines: "\u7B2C {from}-{to} \u884C" }
+    steps: { prev: "\u2190 \u4E0A\u4E00\u6B65", next: "\u4E0B\u4E00\u6B65 \u2192", count: "\u7B2C {n} \u6B65\uFF0C\u5171 {m} \u6B65\uFF1A{item}", hint: "\u9EDE\u7BC0\u9EDE\u6216\u884C\u865F\uFF1B\u2190 \u2192 \u5207\u63DB\uFF0CEsc \u53D6\u6D88", hintExplain: "\u9EDE\u7BC0\u9EDE\u6216\u8B1B\u89E3\uFF1B\u2190 \u2192 \u5207\u63DB\uFF0CEsc \u53D6\u6D88", bar: "\u6B65\u9A5F\u63A7\u5236", idle: "\u5171 {m} \u6B65", node: "\u7B2C {n} \u6B65\uFF1A{item}", list: "\u6B65\u9A5F", line: "\u7B2C {n} \u884C", lines: "\u7B2C {from}-{to} \u884C" },
+    explorer: { play: "\u64AD\u653E", stop: "\u505C\u6B62", documentView: "\u6587\u4EF6\u6AA2\u8996", explorerView: "\u700F\u89BD\u6AA2\u8996", related: "\u76F8\u95DC\u7BC0\u9EDE", items: "\u9805\u76EE", back: "\u8FD4\u56DE\u6E05\u55AE", incoming: "\u6D41\u5165", outgoing: "\u6D41\u51FA", twoWay: "\u96D9\u5411", zoomIn: "\u653E\u5927", zoomOut: "\u7E2E\u5C0F", fit: "\u7B26\u5408\u8996\u7A97", collapse: "\u6536\u5408\u5074\u6B04", expand: "\u5C55\u958B\u5074\u6B04", resize: "\u8ABF\u6574\u5074\u6B04\u5BEC\u5EA6", selected: "\u5DF2\u9078\u53D6\uFF1A{name}", cleared: "\u5DF2\u53D6\u6D88\u9078\u53D6" }
   },
   videoUi: {
     play: "\u64AD\u653E",
@@ -1915,7 +2072,8 @@ var en_default = {
     chart: { name: "Chart", data: "Data", value: "Value", share: "Share" },
     api: { path: "Path parameters", query: "Query parameters", headers: "Headers", request: "Request", response: "Response", field: "Field", type: "Type", description: "Description", requirement: "Requirement", required: "Required", optional: "Optional" },
     table: { filter: "Filter table" },
-    steps: { prev: "\u2190 Previous", next: "Next \u2192", count: "Step {n} of {m}: {item}", hint: "Click an item or a line number; \u2190 \u2192 to move, Esc to clear", hintExplain: "Click an item or a step; \u2190 \u2192 to move, Esc to clear", bar: "Step controls", idle: "{m} steps", node: "Step {n}: {item}", list: "Steps", line: "Line {n}", lines: "Lines {from}-{to}" }
+    steps: { prev: "\u2190 Previous", next: "Next \u2192", count: "Step {n} of {m}: {item}", hint: "Click an item or a line number; \u2190 \u2192 to move, Esc to clear", hintExplain: "Click an item or a step; \u2190 \u2192 to move, Esc to clear", bar: "Step controls", idle: "{m} steps", node: "Step {n}: {item}", list: "Steps", line: "Line {n}", lines: "Lines {from}-{to}" },
+    explorer: { play: "Play", stop: "Stop", documentView: "Document view", explorerView: "Explorer view", related: "Related nodes", items: "Items", back: "Back to the list", incoming: "incoming", outgoing: "outgoing", twoWay: "two-way", zoomIn: "Zoom in", zoomOut: "Zoom out", fit: "Fit", collapse: "Collapse the sidebar", expand: "Expand the sidebar", resize: "Resize the sidebar", selected: "Selected: {name}", cleared: "Selection cleared" }
   },
   // Player labels. drawn..duration are the title block cells; sheet is the scene header, with {n} and {total} the zero-padded numbers.
   videoUi: {
@@ -2018,7 +2176,8 @@ var ja_default = {
     chart: { name: "\u30B0\u30E9\u30D5", data: "\u30C7\u30FC\u30BF", value: "\u5024", share: "\u5272\u5408" },
     api: { path: "\u30D1\u30B9\u30D1\u30E9\u30E1\u30FC\u30BF\u30FC", query: "\u30AF\u30A8\u30EA\u30D1\u30E9\u30E1\u30FC\u30BF\u30FC", headers: "\u30D8\u30C3\u30C0\u30FC", request: "\u30EA\u30AF\u30A8\u30B9\u30C8", response: "\u30EC\u30B9\u30DD\u30F3\u30B9", field: "\u30D5\u30A3\u30FC\u30EB\u30C9", type: "\u578B", description: "\u8AAC\u660E", requirement: "\u5FC5\u9808\u30FB\u4EFB\u610F", required: "\u5FC5\u9808", optional: "\u4EFB\u610F" },
     table: { filter: "\u8868\u3092\u7D5E\u308A\u8FBC\u3080" },
-    steps: { prev: "\u2190 \u524D\u3078", next: "\u6B21\u3078 \u2192", count: "\u30B9\u30C6\u30C3\u30D7 {n} / {m}\uFF1A{item}", hint: "\u9805\u76EE\u304B\u884C\u756A\u53F7\u3092\u30AF\u30EA\u30C3\u30AF\u3002\u2190 \u2192 \u3067\u79FB\u52D5\u3001Esc \u3067\u89E3\u9664", hintExplain: "\u9805\u76EE\u304B\u89E3\u8AAC\u3092\u30AF\u30EA\u30C3\u30AF\u3002\u2190 \u2192 \u3067\u79FB\u52D5\u3001Esc \u3067\u89E3\u9664", bar: "\u30B9\u30C6\u30C3\u30D7\u306E\u64CD\u4F5C", idle: "\u5168 {m} \u30B9\u30C6\u30C3\u30D7", node: "\u30B9\u30C6\u30C3\u30D7 {n}\uFF1A{item}", list: "\u30B9\u30C6\u30C3\u30D7", line: "{n} \u884C\u76EE", lines: "{from}-{to} \u884C\u76EE" }
+    steps: { prev: "\u2190 \u524D\u3078", next: "\u6B21\u3078 \u2192", count: "\u30B9\u30C6\u30C3\u30D7 {n} / {m}\uFF1A{item}", hint: "\u9805\u76EE\u304B\u884C\u756A\u53F7\u3092\u30AF\u30EA\u30C3\u30AF\u3002\u2190 \u2192 \u3067\u79FB\u52D5\u3001Esc \u3067\u89E3\u9664", hintExplain: "\u9805\u76EE\u304B\u89E3\u8AAC\u3092\u30AF\u30EA\u30C3\u30AF\u3002\u2190 \u2192 \u3067\u79FB\u52D5\u3001Esc \u3067\u89E3\u9664", bar: "\u30B9\u30C6\u30C3\u30D7\u306E\u64CD\u4F5C", idle: "\u5168 {m} \u30B9\u30C6\u30C3\u30D7", node: "\u30B9\u30C6\u30C3\u30D7 {n}\uFF1A{item}", list: "\u30B9\u30C6\u30C3\u30D7", line: "{n} \u884C\u76EE", lines: "{from}-{to} \u884C\u76EE" },
+    explorer: { play: "\u518D\u751F", stop: "\u505C\u6B62", documentView: "\u30C9\u30AD\u30E5\u30E1\u30F3\u30C8\u8868\u793A", explorerView: "\u30A8\u30AF\u30B9\u30D7\u30ED\u30FC\u30E9\u30FC\u8868\u793A", related: "\u95A2\u9023\u30CE\u30FC\u30C9", items: "\u9805\u76EE", back: "\u4E00\u89A7\u306B\u623B\u308B", incoming: "\u5165\u529B", outgoing: "\u51FA\u529B", twoWay: "\u53CC\u65B9\u5411", zoomIn: "\u62E1\u5927", zoomOut: "\u7E2E\u5C0F", fit: "\u5168\u4F53\u8868\u793A", collapse: "\u30B5\u30A4\u30C9\u30D0\u30FC\u3092\u9589\u3058\u308B", expand: "\u30B5\u30A4\u30C9\u30D0\u30FC\u3092\u958B\u304F", resize: "\u30B5\u30A4\u30C9\u30D0\u30FC\u306E\u5E45\u3092\u5909\u66F4", selected: "\u9078\u629E\u4E2D: {name}", cleared: "\u9078\u629E\u3092\u89E3\u9664\u3057\u307E\u3057\u305F" }
   },
   videoUi: {
     play: "\u518D\u751F",
@@ -2119,7 +2278,8 @@ var he_default = {
     chart: { name: "\u05EA\u05E8\u05E9\u05D9\u05DD", data: "\u05E0\u05EA\u05D5\u05E0\u05D9\u05DD", value: "\u05E2\u05E8\u05DA", share: "\u05D7\u05DC\u05E7" },
     api: { path: "\u05E4\u05E8\u05DE\u05D8\u05E8\u05D9\u05DD \u05D1\u05E0\u05EA\u05D9\u05D1", query: "\u05E4\u05E8\u05DE\u05D8\u05E8\u05D9\u05DD \u05D1\u05E9\u05D0\u05D9\u05DC\u05EA\u05D4", headers: "\u05DB\u05D5\u05EA\u05E8\u05D5\u05EA", request: "\u05D1\u05E7\u05E9\u05D4", response: "\u05EA\u05D2\u05D5\u05D1\u05D4", field: "\u05E9\u05D3\u05D4", type: "\u05D8\u05D9\u05E4\u05D5\u05E1", description: "\u05EA\u05D9\u05D0\u05D5\u05E8", requirement: "\u05D3\u05E8\u05D9\u05E9\u05D4", required: "\u05D7\u05D5\u05D1\u05D4", optional: "\u05E8\u05E9\u05D5\u05EA" },
     table: { filter: "\u05E1\u05D9\u05E0\u05D5\u05DF \u05D4\u05D8\u05D1\u05DC\u05D4" },
-    steps: { prev: "\u2192 \u05D4\u05E7\u05D5\u05D3\u05DD", next: "\u05D4\u05D1\u05D0 \u2190", count: "\u05E9\u05DC\u05D1 {n} \u05DE\u05EA\u05D5\u05DA {m}: {item}", hint: "\u05DC\u05D7\u05E6\u05D5 \u05E2\u05DC \u05E4\u05E8\u05D9\u05D8 \u05D0\u05D5 \u05E2\u05DC \u05DE\u05E1\u05E4\u05E8 \u05E9\u05D5\u05E8\u05D4; \u2190 \u2192 \u05DC\u05DE\u05E2\u05D1\u05E8, Esc \u05DC\u05D1\u05D9\u05D8\u05D5\u05DC", hintExplain: "\u05DC\u05D7\u05E6\u05D5 \u05E2\u05DC \u05E4\u05E8\u05D9\u05D8 \u05D0\u05D5 \u05E2\u05DC \u05E9\u05DC\u05D1; \u2190 \u2192 \u05DC\u05DE\u05E2\u05D1\u05E8, Esc \u05DC\u05D1\u05D9\u05D8\u05D5\u05DC", bar: "\u05D1\u05E7\u05E8\u05EA \u05E9\u05DC\u05D1\u05D9\u05DD", idle: "{m} \u05E9\u05DC\u05D1\u05D9\u05DD", node: "\u05E9\u05DC\u05D1 {n}: {item}", list: "\u05E9\u05DC\u05D1\u05D9\u05DD", line: "\u05E9\u05D5\u05E8\u05D4 {n}", lines: "\u05E9\u05D5\u05E8\u05D5\u05EA {from}-{to}" }
+    steps: { prev: "\u2192 \u05D4\u05E7\u05D5\u05D3\u05DD", next: "\u05D4\u05D1\u05D0 \u2190", count: "\u05E9\u05DC\u05D1 {n} \u05DE\u05EA\u05D5\u05DA {m}: {item}", hint: "\u05DC\u05D7\u05E6\u05D5 \u05E2\u05DC \u05E4\u05E8\u05D9\u05D8 \u05D0\u05D5 \u05E2\u05DC \u05DE\u05E1\u05E4\u05E8 \u05E9\u05D5\u05E8\u05D4; \u2190 \u2192 \u05DC\u05DE\u05E2\u05D1\u05E8, Esc \u05DC\u05D1\u05D9\u05D8\u05D5\u05DC", hintExplain: "\u05DC\u05D7\u05E6\u05D5 \u05E2\u05DC \u05E4\u05E8\u05D9\u05D8 \u05D0\u05D5 \u05E2\u05DC \u05E9\u05DC\u05D1; \u2190 \u2192 \u05DC\u05DE\u05E2\u05D1\u05E8, Esc \u05DC\u05D1\u05D9\u05D8\u05D5\u05DC", bar: "\u05D1\u05E7\u05E8\u05EA \u05E9\u05DC\u05D1\u05D9\u05DD", idle: "{m} \u05E9\u05DC\u05D1\u05D9\u05DD", node: "\u05E9\u05DC\u05D1 {n}: {item}", list: "\u05E9\u05DC\u05D1\u05D9\u05DD", line: "\u05E9\u05D5\u05E8\u05D4 {n}", lines: "\u05E9\u05D5\u05E8\u05D5\u05EA {from}-{to}" },
+    explorer: { play: "\u05D4\u05E4\u05E2\u05DC\u05D4", stop: "\u05E2\u05E6\u05D9\u05E8\u05D4", documentView: "\u05EA\u05E6\u05D5\u05D2\u05EA \u05DE\u05E1\u05DE\u05DA", explorerView: "\u05EA\u05E6\u05D5\u05D2\u05EA \u05E1\u05D9\u05D9\u05E8", related: "\u05E6\u05DE\u05EA\u05D9\u05DD \u05E7\u05E9\u05D5\u05E8\u05D9\u05DD", items: "\u05E4\u05E8\u05D9\u05D8\u05D9\u05DD", back: "\u05D7\u05D6\u05E8\u05D4 \u05DC\u05E8\u05E9\u05D9\u05DE\u05D4", incoming: "\u05E0\u05DB\u05E0\u05E1", outgoing: "\u05D9\u05D5\u05E6\u05D0", twoWay: "\u05D3\u05D5-\u05DB\u05D9\u05D5\u05D5\u05E0\u05D9", zoomIn: "\u05D4\u05D2\u05D3\u05DC\u05D4", zoomOut: "\u05D4\u05E7\u05D8\u05E0\u05D4", fit: "\u05D4\u05EA\u05D0\u05DE\u05D4 \u05DC\u05DE\u05E1\u05DA", collapse: "\u05DB\u05D9\u05D5\u05D5\u05E5 \u05E1\u05E8\u05D2\u05DC \u05D4\u05E6\u05D3", expand: "\u05D4\u05E8\u05D7\u05D1\u05EA \u05E1\u05E8\u05D2\u05DC \u05D4\u05E6\u05D3", resize: "\u05E9\u05D9\u05E0\u05D5\u05D9 \u05E8\u05D5\u05D7\u05D1 \u05E1\u05E8\u05D2\u05DC \u05D4\u05E6\u05D3", selected: "\u05E0\u05D1\u05D7\u05E8: {name}", cleared: "\u05D4\u05D1\u05D7\u05D9\u05E8\u05D4 \u05E0\u05D5\u05E7\u05EA\u05D4" }
   },
   // Names for the frontmatter keys an agent writes most (`author: …`), shown under the title. Other keys show as written.
   metaKeys: {
@@ -2233,6 +2393,7 @@ var tr_default = {
     api: { path: "Yol parametreleri", query: "Sorgu parametreleri", headers: "Ba\u015Fl\u0131klar", request: "\u0130stek", response: "Yan\u0131t", field: "Alan", type: "T\xFCr", description: "A\xE7\u0131klama", requirement: "Gereklilik", required: "Zorunlu", optional: "\u0130ste\u011Fe ba\u011Fl\u0131" },
     table: { filter: "Tabloyu filtrele" },
     steps: { prev: "\u2190 \xD6nceki", next: "Sonraki \u2192", count: "Ad\u0131m {n} / {m}: {item}", hint: "Bir \xF6\u011Feye veya sat\u0131r numaras\u0131na t\u0131klay\u0131n; \u2190 \u2192 ile gezin, Esc ile temizleyin", hintExplain: "Bir \xF6\u011Feye veya ad\u0131ma t\u0131klay\u0131n; \u2190 \u2192 ile gezin, Esc ile temizleyin", bar: "Ad\u0131m denetimleri", idle: "{m} ad\u0131m", node: "Ad\u0131m {n}: {item}", list: "Ad\u0131mlar", line: "Sat\u0131r {n}", lines: "Sat\u0131r {from}-{to}" },
+    explorer: { play: "Oynat", stop: "Durdur", documentView: "Belge g\xF6r\xFCn\xFCm\xFC", explorerView: "Gezgin g\xF6r\xFCn\xFCm\xFC", related: "\u0130lgili d\xFC\u011F\xFCmler", items: "\xD6\u011Feler", back: "Listeye d\xF6n", incoming: "gelen", outgoing: "giden", twoWay: "\xE7ift y\xF6nl\xFC", zoomIn: "Yak\u0131nla\u015Ft\u0131r", zoomOut: "Uzakla\u015Ft\u0131r", fit: "S\u0131\u011Fd\u0131r", collapse: "Kenar \xE7ubu\u011Funu daralt", expand: "Kenar \xE7ubu\u011Funu geni\u015Flet", resize: "Kenar \xE7ubu\u011Funu yeniden boyutland\u0131r", selected: "Se\xE7ildi: {name}", cleared: "Se\xE7im temizlendi" },
     export: {
       button: "D\u0131\u015Fa aktar",
       copy: "G\xF6rsel olarak kopyala",
@@ -5643,7 +5804,7 @@ function parseSteps(text2, mode = "code") {
 var normalize = (text2) => String(text2).replace(/`/g, "").replace(/\s+/g, " ").trim();
 var labels = (ui) => ui?.steps ?? en_default.ui.steps;
 var fill = (text2, values) => text2.replace(/\{(\w+)\}/g, (m, key) => key in values ? String(values[key]) : m);
-function makeLink(steps2, ui) {
+function makeLink(steps2, ui, { names: names2 = false } = {}) {
   const t = labels(ui);
   const keys = steps2.map((s) => normalize(s.item));
   const matches = steps2.map(() => 0);
@@ -5662,7 +5823,8 @@ function makeLink(steps2, ui) {
     },
     ends(from, to) {
       const [a, b2] = [index(from), index(to)];
-      return a < 0 && b2 < 0 ? "" : ` data-ends="${a < 0 ? "-" : a} ${b2 < 0 ? "-" : b2}"`;
+      const ends = a < 0 && b2 < 0 ? "" : ` data-ends="${a < 0 ? "-" : a} ${b2 < 0 ? "-" : b2}"`;
+      return names2 ? `${ends} data-from="${esc(from)}" data-to="${esc(to)}"` : ends;
     }
   };
 }
@@ -5682,9 +5844,9 @@ function stepsList(steps2, ui) {
   const items = steps2.map((s, i) => `<li data-link="${i}"><span class="am-steps-item">${mdInline(s.item)}</span> <span class="am-steps-lines">${esc(linesText(s, t))}</span>${s.note ? ` <span class="am-steps-text">${mdInline(s.note)}</span>` : ""}</li>`);
   return `<ol class="am-steps-list" aria-label="${esc(t.list)}">${items.join("")}</ol>`;
 }
-function explainList(steps2, ui) {
+function explainList(steps2, ui, entries = []) {
   const t = labels(ui);
-  const items = steps2.map((s, i) => `<li><div class="am-steps-entry" data-link="${i}"><strong class="am-steps-lead">${i + 1}. <span class="am-steps-item">${mdInline(s.item)}</span></strong>${s.note ? ` <span class="am-steps-text">${mdInline(s.note)}</span>` : ""}</div></li>`);
+  const items = steps2.map((s, i) => `<li${entries[i]?.attrs ?? ""}><div class="am-steps-entry" data-link="${i}"><strong class="am-steps-lead">${i + 1}. <span class="am-steps-item">${mdInline(s.item)}</span></strong>${s.note ? ` <span class="am-steps-text">${mdInline(s.note)}</span>` : ""}</div>${entries[i]?.details ?? ""}</li>`);
   return `<ol class="am-steps-list am-steps-list--explain" aria-label="${esc(t.list)}">${items.join("")}</ol>`;
 }
 function stepsBlock(pair, steps2, ui, mode = "code") {
@@ -7992,7 +8154,7 @@ var OTHER = { LR: "TB", RL: "TB", TB: "LR", BT: "LR" };
 var around = ({ x, y: y2 }, { width, height }) => [x - width / 2, y2 - height / 2, x + width / 2, y2 + height / 2];
 var inset = ([x0, y0, x1, y1], d2) => [x0 + d2, y0 + d2, x1 - d2, y1 - d2];
 var runsThrough = (curve, box) => curve.slice(1).some((p, k) => segmentHits(curve[k], p, box));
-var name = (e) => `${e.from} -> ${e.to}`;
+var name = (e) => `${e.from} ${e.both ? "<->" : "->"} ${e.to}`;
 function crossings({ g, key, sizes, labels: labels2 }, { nodes, edges }) {
   const drawn = edges.map((e, i) => g.edge({ v: key.get(e.from), w: key.get(e.to), name: `e${i}` }));
   const nodeBoxes = [...nodes.keys()].map((id) => [id, inset(around(g.node(key.get(id)), sizes.get(id)), NODE_INSET)]);
@@ -8023,6 +8185,7 @@ function crossingWarnings(model, rankdir, run2, relayout) {
 // src/components/flow.js
 var FS2 = DRAWING.node;
 var LH2 = 17;
+var SUB_LH = 14;
 var TEXT_MAX = 150;
 var EDGE_MAX = 240;
 var EDGE_FS = DRAWING.edge;
@@ -8036,7 +8199,8 @@ var BRACKETS = [
   { open: "(", close: ")", shape: "round" },
   { open: "{", close: "}", shape: "diamond" }
 ];
-var ARROW = /^\s*(-->|->)\s*/;
+var ARROW = /^\s*(<->|-->|->)\s*/;
+var SUBTITLE = /^(.*?)\s+\|\s+(.*)$/;
 var MERMAID_ID = /^([A-Za-z_][\w-]*)([\[({]+[^\])}].*)$/;
 var MERMAID_SHAPES = [
   { open: "([", close: "])", write: (text2) => `(${text2})` },
@@ -8057,13 +8221,16 @@ var flow_default = {
 A -> B: label                 \u2190 solid line; text after the colon is the edge label
 A -> B: first\\nsecond line    \u2190 a literal \\n in a node or edge label forces a line break
 A --> C                       \u2190 dashed line
+A <-> B                       \u2190 arrowhead at both ends; takes a label, markers, chains and fan-out like ->
 A -> B -> C                   \u2190 chain
 A -> B & C                    \u2190 fan-out
 (Start)  {Valid?}  [(Database)]  [text with: a colon]   \u2190 rounded / diamond / cylinder / rectangle
 *Key node                     \u2190 * prefix highlights
+Name | subtitle               \u2190 a smaller second line under the name; the name alone is the node's identity
 group Group name: B, C        \u2190 draw a group box around nodes
 \`\`\`
 - The text inside the brackets is the node's identity; later lines can refer to the node by that text alone. The default direction is TB (top to bottom).
+- A subtitle works with every shape and with *. A subtitle that holds : or & goes in brackets: [Cache | TTL: 60 s]. Write \\| for a literal bar; a bar without a space on each side stays part of the text. A later line may leave the subtitle out; a second, different subtitle for the same node is a warning and the first stays.
 - Mermaid node IDs are not accepted: write the text alone, [Start] rather than A[Start], and refer to it later as Start.
 - When an edge would run through another node or through another edge's label, \`am render\` warns with the draft line; the page is still written. Follow the fix in the warning: usually the other direction, or a split diagram.
 - Change markers show what a plan adds, removes and changes. A line can start with + (added), - (removed) or ~ (changed), followed by a space:
@@ -8080,25 +8247,30 @@ Client -> Gateway
   - The Changes view draws added in the theme's ok color, removed faded with a struck-through label, changed with a warn outline, and each marked node with a +, \u2212 or ~ badge. A count row and a Before / Changes / After switch sit under the diagram: Before and After show the diagram as it was and as it will be, plain and without the items that are not in that view.
   - A line that starts with a marker and a space is always read as a marker. A marker inside the line, before a node ("A -> + B"), is an error: write it at the start, "+ A -> B". To keep a node name that starts with "- ", write it in brackets: [- Gateway].`,
   example: "```flow LR\n(User) -> Gateway: HTTPS\nGateway -> Auth & *Service\nService -> [(Database)]\ngroup Backend: Auth, Service\n```",
-  render(text2, { args, uid, ui, warn, video, link, dir: pageDir = "ltr" }) {
-    const model = parseFlow(text2);
+  render(text2, { args, uid, ui, warn, video, link, line, dir: pageDir = "ltr" }) {
+    const model = parseFlow(text2, line);
     model.warnings.forEach((w2) => warn?.(w2));
     const flowDir = (args.match(/\b(TB|LR|BT|RL)\b/i)?.[1] ?? "TB").toUpperCase();
     const html = `<figure class="am-diagram am-flow">${layout2(model, DIRS.has(flowDir) ? flowDir : "TB", uid(), ui, pageDir, video ? void 0 : warn, link)}</figure>`;
     return withDelta(html, [...model.nodes.values(), ...model.edges, ...model.groups].map((x) => x.state ?? null), { ui, video });
   }
 };
-function parseFlow(text2) {
+function parseFlow(text2, base) {
   const nodes = /* @__PURE__ */ new Map();
   const edges = [];
   const groups = [];
+  const subtitleWarnings = [];
   const upsert = (spec, line, mark) => {
     const prev = nodes.get(spec.id);
     const seen = { before: mark !== "+", after: mark !== "-", tilde: mark === "~" };
-    if (!prev) nodes.set(spec.id, { ...spec, ...seen, line });
+    if (!prev) nodes.set(spec.id, { ...spec, ...seen, line, ...spec.sub && { subLine: line } });
     else {
       const merged = { before: prev.before || seen.before, after: prev.after || seen.after, tilde: prev.tilde || seen.tilde };
-      nodes.set(spec.id, { ...prev, ...merged, explicit: prev.explicit || spec.explicit, shape: spec.explicit ? spec.shape : prev.shape, hi: prev.hi || spec.hi });
+      if (prev.sub && spec.sub && prev.sub !== spec.sub) {
+        subtitleWarnings.push({ line, message: `the node "${spec.id}" has the subtitle "${spec.sub}" here and "${prev.sub}" on ${base === void 0 ? "an earlier line" : `line ${base + prev.subLine}`}; the first one stays` });
+      }
+      const subtitle = !prev.sub && spec.sub ? { sub: spec.sub, subLine: line } : {};
+      nodes.set(spec.id, { ...prev, ...merged, ...subtitle, explicit: prev.explicit || spec.explicit, shape: spec.explicit ? spec.shape : prev.shape, hi: prev.hi || spec.hi });
     }
     return spec.id;
   };
@@ -8108,7 +8280,7 @@ function parseFlow(text2) {
     if (g) {
       if (mark === "~") throw new ComponentError("flow: ~ marks a node, not a group. Use + group or - group to add or remove a group box", line);
       const state = markState(mark);
-      groups.push({ name: g[1], members: g[2].split(/[,，]/).map((s) => s.trim()).filter(Boolean), line, ...state && { state } });
+      groups.push({ name: g[1], members: g[2].split(/[,，]/).map((s) => unbar(s.trim())).filter(Boolean), line, ...state && { state } });
       continue;
     }
     const { chain, label } = parseChain(t, line);
@@ -8123,7 +8295,7 @@ function parseFlow(text2) {
       for (const from of ids[k - 1].ids) {
         for (const to of ids[k].ids) {
           const state = markState(mark);
-          edges.push({ from, to, dashed: ids[k].arrow === "-->", label: isLast ? label : "", line, ...state && { state } });
+          edges.push({ from, to, dashed: ids[k].arrow === "-->", ...ids[k].arrow === "<->" && { both: true }, label: isLast ? label : "", line, ...state && { state } });
         }
       }
     }
@@ -8139,7 +8311,7 @@ function parseFlow(text2) {
     const state = nodeState(n);
     return [id, state ? { ...n, state } : n];
   }));
-  return { nodes: settled, edges, groups, warnings: [...groupWarnings(groups, settled), ...mermaidIdWarnings(settled)] };
+  return { nodes: settled, edges, groups, warnings: [...subtitleWarnings, ...groupWarnings(groups, settled), ...mermaidIdWarnings(settled)] };
 }
 function checkMermaidIds(nodes) {
   for (const n of nodes.values()) {
@@ -8225,12 +8397,18 @@ function parseNode(t, start, line) {
     label = t.slice(pos + bracket.open.length, close).trim();
     end = close + bracket.close.length;
   } else {
-    const m = t.slice(pos).match(/^(.*?)(?=\s*(?:-->|->|&|[:：]|$))/);
+    const m = t.slice(pos).match(/^(.*?)(?=\s*(?:<->|-->|->|&|[:：]|$))/);
     label = m[1].trim();
     end = pos + m[0].length;
   }
   if (!label) throw new ComponentError(`flow has an empty node: "${t}"`, line);
-  return { node: { id: label, label, shape: bracket?.shape ?? "rect", explicit: Boolean(bracket), hi }, end };
+  const [name2, sub] = splitSubtitle(label);
+  return { node: { id: name2, label: name2, ...sub && { sub }, shape: bracket?.shape ?? "rect", explicit: Boolean(bracket), hi }, end };
+}
+var unbar = (text2) => text2.replaceAll("\\|", "|");
+function splitSubtitle(label) {
+  const m = label.match(SUBTITLE);
+  return m ? [unbar(m[1]), unbar(m[2])] : [unbar(label)];
 }
 function labelLines(label, maxWidth, size) {
   return String(label).split(FORCED_BREAK).flatMap((part) => wrap(part, maxWidth, size));
@@ -8247,8 +8425,9 @@ function edgeText(label) {
 function nodeSize(node) {
   if (node.size) return { lines: [], width: node.size[0], height: node.size[1] };
   const lines = labelLines(node.label, TEXT_MAX, FS2);
-  const tw = Math.max(...lines.map((l3) => measure(l3, FS2)));
-  const th = lines.length * LH2;
+  const subLines = node.sub ? labelLines(node.sub, TEXT_MAX, EDGE_FS) : [];
+  const tw = Math.max(...lines.map((l3) => measure(l3, FS2)), ...subLines.map((l3) => measure(l3, EDGE_FS)));
+  const th = lines.length * LH2 + subLines.length * SUB_LH;
   const w2 = Math.max(tw + 28, 64);
   const h = th + 18;
   const size = {
@@ -8257,7 +8436,7 @@ function nodeSize(node) {
     diamond: [(tw + 28) * 1.5, h * 1.6],
     db: [w2, h + 14]
   }[node.shape];
-  return { lines, width: size[0], height: size[1] };
+  return { lines, subLines, width: size[0], height: size[1] };
 }
 var nodeKey = (i) => `n${i}`;
 var gkey = (i) => `g${i}`;
@@ -8428,7 +8607,7 @@ function layout2(model, rankdir, id, ui, pageDir = "ltr", warn, link) {
     const data = g.edge({ v: key.get(e.from), w: key.get(e.to), name: `e${i}` });
     const pts = clipEnds(data.points, g.node(key.get(e.from)), nodes.get(e.from).shape, g.node(key.get(e.to)), nodes.get(e.to).shape);
     const head = e.state ? `${id}-arrow-${e.state}` : `${id}-arrow`;
-    const path = `<path class="am-edge${e.dashed ? " am-edge--dashed" : ""}" d="${smoothPath(pts)}" marker-end="url(#${head})"/>`;
+    const path = `<path class="am-edge${e.dashed ? " am-edge--dashed" : ""}" d="${smoothPath(pts)}"${e.both ? ` marker-start="url(#${head})"` : ""} marker-end="url(#${head})"/>`;
     const ends = link ? link.ends(nodes.get(e.from).label, nodes.get(e.to).label) : "";
     const open = `<g data-step="${stepOf2.get(e.line)}"${deltaAttr(e.state)}${ends}>`;
     if (!e.label) return `${open}${path}</g>`;
@@ -8437,11 +8616,13 @@ function layout2(model, rankdir, id, ui, pageDir = "ltr", warn, link) {
   });
   const nodeSvg = [...nodes.values()].map((n) => {
     const { x, y: y2 } = g.node(key.get(n.id));
-    const { width: w2, height: h, lines } = sizes.get(n.id);
+    const { width: w2, height: h, lines, subLines = [] } = sizes.get(n.id);
     const badge = badgeSvg(n.state, ...badgePoint(n.shape, x, y2, w2, h, rtl));
     const step = link?.node(n.label);
     const number = step ? stepBadgeSvg(step.n, ...badgePoint(n.shape, x, y2, w2, h, !rtl)) : "";
-    return `<g class="am-node am-node--${n.shape}${n.hi ? " am-node--hi" : ""}" data-key="${esc(n.label)}" data-step="${stepOf2.get(n.line)}"${deltaAttr(n.state)}${step?.attrs ?? ""}>${shapeSvg(n.shape, x, y2, w2, h)}${textLines(lines, x, y2 + (n.shape === "db" ? 4 : 0), LH2, ' class="am-node-text"', pageDir)}${badge}${number}</g>`;
+    const cy = y2 + (n.shape === "db" ? 4 : 0);
+    const sub = subLines.length ? textLines(subLines, x, cy + lines.length * LH2 / 2, SUB_LH, ' class="am-node-sub"', pageDir) : "";
+    return `<g class="am-node am-node--${n.shape}${n.hi ? " am-node--hi" : ""}" data-key="${esc(n.label)}" data-step="${stepOf2.get(n.line)}"${deltaAttr(n.state)}${step?.attrs ?? ""}>${shapeSvg(n.shape, x, y2, w2, h)}${textLines(lines, x, cy - subLines.length * SUB_LH / 2, LH2, ' class="am-node-text"', pageDir)}${sub}${badge}${number}</g>`;
   });
   const { width, height } = g.graph();
   const label = diagramLabel(ui, "flow", [...nodes.keys()].slice(0, 8));
@@ -10122,7 +10303,7 @@ function raiseAll(errors) {
   if (errors.length) throw new DraftErrors(errors);
 }
 var CHOICES = Object.freeze({
-  template: ["sheet", "doc", "video"],
+  template: ["sheet", "doc", "video", "explorer"],
   theme: [AUTO, ...themeNames("page")],
   style: ["off", "80", "strict"],
   mode: ["auto", "light", "dark"],
@@ -10161,12 +10342,14 @@ function parseDoc(source, options) {
 }
 function parseDocLoose(source, { defaults: defaults2 = {}, choices = {} } = {}) {
   const lines = sourceLines(source);
-  const { meta, bodyStart } = parseFrontmatter(lines, { ...DEFAULT_META, ...defaults2 }, { ...CHOICES, ...choices });
+  const notes = [];
+  const { meta, bodyStart } = parseFrontmatter(lines, { ...DEFAULT_META, ...defaults2 }, { ...CHOICES, ...choices }, notes);
   const errors = [];
-  const sections = splitSections(lines, bodyStart, errors);
-  const intro = dropLeadLabel(extractTitle(sections.intro, meta));
+  const sections = splitSections(lines, bodyStart, errors, notes);
+  const wrapped = dropLeadWrapper(extractTitle(sections.intro, meta));
+  const intro = dropLeadLabel(wrapped.intro);
   const panels = assignIds(sections.panels);
-  return { doc: { meta, intro, panels }, errors };
+  return { doc: { meta, intro, panels }, errors, notes: notes.filter((n) => n.line !== wrapped.line) };
 }
 var sourceLines = (source) => String(source).replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").split("\n");
 var FRONT_ENTRY = /^([\p{L}\p{M}\p{N}_-]+(?: [\p{L}\p{M}\p{N}_-]+)*)\s*:\s*(.*)$/u;
@@ -10182,7 +10365,15 @@ function frontmatterValue(source, key) {
   }
   return value;
 }
-function parseFrontmatter(lines, base, allowed) {
+function frontmatterLine(source, key) {
+  const lines = sourceLines(source);
+  const end = lines[0]?.trim() === "---" ? lines.findIndex((l3, i) => i > 0 && l3.trim() === "---") : -1;
+  const found = lines.slice(1, end === -1 ? 1 : end).map((l3, i) => stripLineComment(l3).trim().match(FRONT_ENTRY)?.[1] === key ? i + 2 : 0).filter(Boolean);
+  return found.at(-1) ?? 0;
+}
+var KNOWN_KEYS = /* @__PURE__ */ new Set([...Object.keys(DEFAULT_META), "subtitle", "lang", "file"]);
+var HEX_COLOR = /^#(?=[0-9]*[a-f])(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+function parseFrontmatter(lines, base, allowed, notes) {
   if (lines[0]?.trim() !== "---") return { meta: { ...base }, bodyStart: 0 };
   const end = lines.findIndex((l3, i) => i > 0 && l3.trim() === "---");
   if (end === -1) throw new ParseError("frontmatter is not closed: missing the closing --- line", 1);
@@ -10192,7 +10383,12 @@ function parseFrontmatter(lines, base, allowed) {
     if (!raw || raw.startsWith("#")) continue;
     const m = raw.match(FRONT_ENTRY);
     if (!m) throw new ParseError(`Cannot parse frontmatter line "${lines[i]}"; expected key: value`, i + 1);
-    entries[m[1]] = { value: coerce(m[1], unquote(m[2])), line: i + 1 };
+    const value = coerce(m[1], unquote(m[2]));
+    if (!KNOWN_KEYS.has(m[1]) && HEX_COLOR.test(value)) {
+      notes.push({ line: i + 1, message: `\`${raw}\` sets no color and is left out of the page. A draft picks its colors with \`theme:\`.` });
+      continue;
+    }
+    entries[m[1]] = { value, line: i + 1 };
   }
   const meta = { ...base };
   for (const [key, { value, line }] of Object.entries(entries)) {
@@ -10205,7 +10401,7 @@ function parseFrontmatter(lines, base, allowed) {
   }
   return { meta, bodyStart: end + 1 };
 }
-function splitSections(lines, start, errors) {
+function splitSections(lines, start, errors, notes) {
   const intro = [];
   const panels = [];
   let current = { blocks: intro };
@@ -10236,6 +10432,7 @@ function splitSections(lines, start, errors) {
       i = close;
       continue;
     }
+    if (colon) notes.push({ line: i + 1, message: `\`${colon[1]}${colon[2]}\` is not a component, so the page shows it as text. Remove the \`:::\` lines, or use a component name.` });
     const fence = line.match(FENCE_OPEN);
     if (fence) {
       flushMd();
@@ -10393,6 +10590,19 @@ function dropLeadLabel(intro) {
   const text2 = first.text.replace(LEAD_LABEL, "$1");
   return text2.trim() ? [{ ...first, text: text2 }, ...rest] : rest;
 }
+function dropLeadWrapper(intro) {
+  const [first] = intro;
+  if (first?.type !== "md") return { intro, line: null };
+  const lines = first.text.split("\n");
+  const open = lines.findIndex((l3) => l3.trim());
+  const colon = lines[open]?.match(COLON_OPEN);
+  if (colon?.[2].toLowerCase() !== "lead" || colon[3]?.trim()) return { intro, line: null };
+  const spots = intro.flatMap((b2, at3) => b2.type === "md" ? b2.text.split("\n").map((text2, row) => ({ at: at3, row, text: text2 })) : []);
+  const close = spots[findColonClose(spots.map((s) => s.text), open, colon[1], "lead")];
+  const blank = (at3, row) => at3 === 0 && row === open || at3 === close?.at && row === close?.row;
+  const blocks = intro.map((b2, at3) => b2.type === "md" ? { ...b2, text: b2.text.split("\n").map((l3, row) => blank(at3, row) ? "" : l3).join("\n") } : b2);
+  return { intro: blocks.filter((b2) => b2.type !== "md" || b2.text.trim()), line: first.line + open };
+}
 function assignIds(panels) {
   const used = /* @__PURE__ */ new Set();
   const firstById = /* @__PURE__ */ new Map();
@@ -10444,7 +10654,7 @@ function fractionalCount(key, value, line, keys) {
 }
 
 // src/templates/panel.js
-function panelHtml(panel, { cols = 3, grid = true, hints = {} } = {}) {
+function panelHtml(panel, { cols = 3, grid = true, hints = {}, attrs: extra = "" } = {}) {
   const { attrs } = panel;
   const span = Math.min(Number(attrs.span) || 1, cols);
   const rows = Number(attrs.rows) || 1;
@@ -10459,7 +10669,7 @@ function panelHtml(panel, { cols = 3, grid = true, hints = {} } = {}) {
   const meta = attrs.meta ? `<span class="am-panel-meta">${esc(attrs.meta)}</span>` : "";
   const head = attrs.bare ? "" : `<header class="am-panel-head"><span class="am-panel-id">${esc(panel.id)}</span><h2>${esc(panel.title)}</h2>${meta}</header>
 `;
-  return `<section class="am-panel${cls}" id="panel-${esc(panel.id)}"${style}${data}>
+  return `<section class="am-panel${cls}" id="panel-${esc(panel.id)}"${style}${data}${extra}>
 ${head}<div class="am-panel-body">${panel.html}</div>
 </section>`;
 }
@@ -10534,22 +10744,35 @@ function outlineRail(panels, where, label) {
   return `<nav class="am-toc" aria-label="${name2}" data-side="${where}" data-flow="in"><details class="am-outline"><summary aria-label="${name2}"><span class="am-ticks" aria-hidden="true">${ticks}</span></summary><ol class="am-outline-list">${links}</ol></details></nav>
 `;
 }
-function doc({ meta, introHtml, panels, ui, language }) {
+function doc({ meta, introHtml, panels, ui, language }, { main: main2 = "am-doc", mainAttrs = "", lead = "", panelAttrs = () => "" } = {}) {
   const withToc = panels.length >= 3;
   const where = meta.outline === "left" ? "start" : "end";
   const toc = withToc ? outlineRail(panels, where, ui?.toc ?? "Contents") : "";
-  return `<main class="am-doc">
+  return `<main class="${main2}"${mainAttrs}>
 ${headHtml(meta, introHtml, language)}
 <div class="am-doc-layout${withToc ? ` am-doc-layout--rail-${where}` : ""}">
 ${toc}<div class="am-doc-body">
-${panels.map((p) => panelHtml(p, { grid: false })).join("\n")}
+${lead}${panels.map((p) => panelHtml(p, { grid: false, attrs: panelAttrs(p) })).join("\n")}
 </div>
 </div>
 </main>`;
 }
 
+// src/templates/explorer.js
+var explorer = (page) => {
+  const { introHtml, ui } = page;
+  const labels2 = esc(JSON.stringify({ ...ui.explorer, levels: ui.toc }));
+  return doc({ ...page, introHtml: "" }, {
+    main: "am-doc am-explorer",
+    mainAttrs: ` data-ex="${labels2}"`,
+    lead: introHtml ? `<div class="am-intro am-md am-doc-lead">${introHtml}</div>
+` : "",
+    panelAttrs: (p) => ` data-level="${esc(p.id)}"`
+  });
+};
+
 // src/templates/index.js
-var TEMPLATES = { sheet, doc };
+var TEMPLATES = { sheet, doc, explorer };
 
 // src/themes/index.js
 var block = (selector, vars) => `${selector} {
@@ -10574,19 +10797,19 @@ var videoSel = (t) => `html[data-video][data-theme="${t.name}"]`;
 var scoped = (css, sel) => css.replace(/&/g, sel);
 var languageFontCss = () => fontLanguages().map((l3) => block(langSelector(l3, "html", "[data-theme][data-mode]"), { "--font-sans": l3.fonts.sans }));
 var ownLanguageFont = (t) => fontLanguages().map((l3) => block(langSelector(l3, "html", `[data-theme="${t.name}"][data-mode]`), { "--font-sans": t.tokens.common["--font-sans"] }));
-function pageCss(list2 = themes("page"), { diff = false, delta = false, rtl = false, math: math2 = false, chart = false, steps: steps2 = false, image = false, table = false, update: update2 = false, closeAfter = false, fonts = true, scale = 1 } = {}) {
+function pageCss(list2 = themes("page"), { diff = false, delta = false, rtl = false, math: math2 = false, chart = false, subtitle = false, steps: steps2 = false, explorer: explorer2 = false, image = false, table = false, update: update2 = false, closeAfter = false, fonts = true, scale = 1 } = {}) {
   const decorations = list2.filter((t) => t.css).map((t) => scoped(t.css, pageSel(t)));
   const fontFaces = fonts ? [...new Set(list2.map((t) => t.font).filter((f2) => f2 && FONT_CSS[f2]))].map((f2) => FONT_CSS[f2]) : [];
   const ownFonts = list2.filter((t) => t.ownFont).flatMap(ownLanguageFont);
-  return [list2.map((t) => tokenCss(pageSel(t), t.tokens, t.mode)).join("\n\n"), ...languageFontCss(), ...ownFonts, typeScaleCss(), ...scale === 1 ? [] : [`html { --am-scale: ${scale}; }`], BASE_CSS, ...math2 ? [MATH_CSS] : [], ...chart ? [CHART_CSS] : [], ...table ? [TABLE_CSS] : [], ...diff ? [DIFF_CSS] : [], ...delta ? [DELTA_CSS] : [], ...steps2 ? [STEPS_CSS] : [], ...image ? [IMAGE_LIGHTBOX_CSS] : [], ...update2 ? [UPDATE_CSS] : [], ...closeAfter ? [CLOSE_AFTER_CSS] : [], ...rtl ? [RTL_CSS] : [], ...fontFaces, ...decorations].join("\n\n");
+  return [list2.map((t) => tokenCss(pageSel(t), t.tokens, t.mode)).join("\n\n"), ...languageFontCss(), ...ownFonts, typeScaleCss(), ...scale === 1 ? [] : [`html { --am-scale: ${scale}; }`], BASE_CSS, ...math2 ? [MATH_CSS] : [], ...chart ? [CHART_CSS] : [], ...subtitle ? [SUBTITLE_CSS] : [], ...table ? [TABLE_CSS] : [], ...diff ? [DIFF_CSS] : [], ...delta ? [DELTA_CSS] : [], ...steps2 ? [STEPS_CSS] : [], ...explorer2 ? [EXPLORER_CSS] : [], ...image ? [IMAGE_LIGHTBOX_CSS] : [], ...update2 ? [UPDATE_CSS] : [], ...closeAfter ? [CLOSE_AFTER_CSS] : [], ...rtl ? [RTL_CSS] : [], ...fontFaces, ...decorations].join("\n\n");
 }
-function videoCss(list2 = themes("video"), { diff = false, delta = false, rtl = false, chart = false } = {}) {
+function videoCss(list2 = themes("video"), { diff = false, delta = false, rtl = false, chart = false, subtitle = false } = {}) {
   const parts = list2.filter((t) => t.video).flatMap((t) => [
     t.video.tokens ? tokenCss(videoSel(t), t.video.tokens, t.mode) : "",
     t.video.css ? scoped(t.video.css, videoSel(t)) : "",
     rtl && t.video.rtlCss ? scoped(t.video.rtlCss, videoSel(t)) : ""
   ]).filter(Boolean);
-  return [pageCss(list2.filter((t) => t.scope.includes("page")), { diff, delta, rtl, chart, fonts: false }), VIDEO_CSS, ...parts].join("\n\n");
+  return [pageCss(list2.filter((t) => t.scope.includes("page")), { diff, delta, rtl, chart, subtitle, fonts: false }), VIDEO_CSS, ...parts].join("\n\n");
 }
 
 // src/lint/wordlist.en.js
@@ -10845,7 +11068,7 @@ function readPage(html) {
     source: m ? unescapeHtml(m[1]) : null,
     video,
     // A <main class="am-doc"> in the body does not count; the template's <main> always comes before the body.
-    template: video ? "video" : s.match(/<main class="am-(doc|sheet)\b/)?.[1],
+    template: video ? "video" : s.match(/<main class="am-(sheet|doc am-explorer|doc)\b/)?.[1]?.replace("doc am-explorer", "explorer"),
     theme: attr("data-theme"),
     mode: attr("data-mode"),
     style: attr("data-style"),
@@ -11602,6 +11825,185 @@ function checkSteps(steps2, { link, hasDiagram, codeHtml }, report) {
   });
 }
 
+// src/explorer.js
+var isFence2 = (b2, lang) => b2.type === "fence" && b2.lang === lang;
+var DETAILS_HEADING = /^###\s+(.+?)(?:\s+#+)?\s*$/;
+var EXPLORER_EXAMPLE = "```flow LR\nShopper -> Storefront -> Checkout API\n```\n\n```steps\nStorefront: The shopper fills the cart.\nCheckout API: Prices the order.\n```\n\n### Checkout API\n\nThe details of this step.";
+function splitDetails(blocks) {
+  const own = [];
+  const sections = [];
+  let section = null;
+  for (const block2 of blocks) {
+    if (block2.type !== "md") {
+      (section?.blocks ?? own).push(block2);
+      continue;
+    }
+    let buffer = [];
+    let from = block2.line;
+    const flush = () => {
+      if (buffer.some((l3) => l3.trim())) (section?.blocks ?? own).push({ ...block2, text: buffer.join("\n"), line: from });
+      buffer = [];
+    };
+    let fence = null;
+    block2.text.split("\n").forEach((text2, k) => {
+      const mark = text2.match(INDENTED_FENCE)?.[1];
+      const inside2 = fence !== null;
+      if (inside2) {
+        if (mark && mark[0] === fence[0] && mark.length >= fence.length && !text2.trim().slice(mark.length)) fence = null;
+      } else if (mark) {
+        fence = mark;
+      }
+      const heading = inside2 ? null : text2.match(DETAILS_HEADING);
+      if (!heading) {
+        if (!buffer.length) from = block2.line + k;
+        buffer.push(text2);
+        return;
+      }
+      flush();
+      section = { item: heading[1], line: block2.line + k, blocks: [] };
+      sections.push(section);
+    });
+    flush();
+  }
+  return { own, sections };
+}
+function parseExplorer({ intro, panels }, problem) {
+  const first = /* @__PURE__ */ new Map();
+  const levels = panels.map((panel) => {
+    const title = normalize(panel.title);
+    if (first.has(title)) problem(`level ${panel.id} "${panel.title}" has the same title as level ${first.get(title).id} (L${first.get(title).line}); a node opens a level by its title, so give each level its own title`, panel.line);
+    else first.set(title, panel);
+    const split = splitDetails(panel.blocks);
+    const { own } = split;
+    const sections = split.sections.map((s) => ({ ...s, blocks: s.blocks.filter((b2) => !isFence2(b2, "steps")) }));
+    const holding = (lang) => split.sections.find((s) => s.blocks.some((b2) => isFence2(b2, lang)));
+    const [flow, ...moreFlows] = own.filter((b2) => isFence2(b2, "flow"));
+    const [stepsFence, ...moreSteps] = own.filter((b2) => isFence2(b2, "steps"));
+    const name2 = `level ${panel.id} "${panel.title}"`;
+    const under = (s) => `"### ${s.item}" (L${s.line}), which reads as the details of a step`;
+    const lost = [!flow && holding("flow"), !stepsFence && holding("steps")];
+    if (lost[0] && lost[0] === lost[1]) {
+      problem(`${name2} has its flow and steps block under ${under(lost[0])}; put the level's flow and steps before its first ### line`, lost[0].line);
+    } else {
+      if (!flow && lost[0]) problem(`${name2} has its flow under ${under(lost[0])}; put the level's flow before its first ### line`, lost[0].line);
+      else if (!flow) problem(`${name2} needs a flow: draw the level with one flow block`, panel.line);
+      if (!stepsFence && lost[1]) problem(`${name2} has its steps block under ${under(lost[1])}; put the level's steps block before its first ### line`, lost[1].line);
+      else if (!stepsFence) problem(`${name2} needs a steps block: one line for each item, written as <item>: <explanation>`, panel.line);
+    }
+    for (const b2 of moreFlows) problem("explorer: one flow per level; put a second diagram under a ### section of the step it explains, or in its own level", b2.line);
+    for (const b2 of moreSteps) problem("explorer: one steps block per level", b2.line);
+    if (stepsFence) {
+      for (const s of split.sections) {
+        for (const b2 of s.blocks.filter((x) => isFence2(x, "steps"))) problem(`explorer: a steps block belongs to the level, before its first ### line, not under "### ${s.item}"; one steps block per level`, b2.line);
+      }
+    }
+    let steps2 = [];
+    if (stepsFence) {
+      try {
+        steps2 = parseSteps(stepsFence.text, "explain");
+      } catch (err) {
+        if (!(err instanceof ComponentError)) throw err;
+        problem(err.message, stepsFence.line + (err.line || 0));
+      }
+    }
+    const details = /* @__PURE__ */ new Map();
+    for (const section of sections) {
+      const step = steps2.find((s) => normalize(s.item) === normalize(section.item));
+      if (!step && stepsFence) {
+        const named = steps2.map((s) => s.item).slice(0, 8).join(", ");
+        problem(`explorer: "### ${section.item}" is not a step of level ${panel.id}; a ### section holds the details of a step, written as the step is${named ? ` (${named})` : ""}`, section.line);
+      } else if (step && details.has(step.item)) {
+        problem(`explorer: "### ${section.item}" is a second section for the step "${step.item}"; put all its details under one ### line`, section.line);
+      } else if (step) {
+        details.set(step.item, section.blocks);
+      }
+    }
+    const text2 = own.filter((b2) => b2 !== flow && b2 !== stepsFence && !moreFlows.includes(b2) && !moreSteps.includes(b2));
+    return { id: panel.id, title: panel.title, line: panel.line, attrs: panel.attrs, text: text2, flow: flow ?? null, steps: steps2, stepsFence: stepsFence ?? null, details, sections, extra: [...moreFlows, ...moreSteps] };
+  });
+  return { intro, levels };
+}
+function explorerWarnings({ panels }, source, warn) {
+  const cols = frontmatterLine(source, "cols");
+  if (cols) warn({ line: cols, message: "cols has no effect in an explorer draft: the levels are one column" });
+  for (const panel of panels) {
+    for (const key of ["span", "rows", "bare"]) {
+      if (key in panel.attrs) warn({ line: panel.line, message: `${key} has no effect in an explorer draft: a level is not a panel of a grid` });
+    }
+  }
+}
+function groupOf(model, item) {
+  const node = [...model.nodes.values()].find((n) => normalize(n.label) === normalize(item));
+  return node ? model.groups.find((g) => g.members.includes(node.id))?.name : void 0;
+}
+function renderLevel(level, ctx, host, problem) {
+  const { renderBlocks: renderBlocks2, renderBlock: renderBlock2, RenderError: RenderError2 } = host;
+  const text2 = level.text.length ? `<div class="am-level-text">${renderBlocks2(level.text, ctx)}</div>` : "";
+  const plain = (withFlow = true) => [text2, renderBlocks2([...level.sections.flatMap((s) => s.blocks), ...level.extra, ...withFlow && level.flow ? [level.flow] : []], ctx)].filter(Boolean).join("\n");
+  if (!level.flow || !level.stepsFence || !level.steps.length) return plain();
+  ctx.stats.components.steps = (ctx.stats.components.steps ?? 0) + 1;
+  const link = makeLink(level.steps, ctx.ui, { names: true });
+  let diagram;
+  try {
+    diagram = renderBlock2({ ...level.flow, link }, ctx);
+  } catch (err) {
+    if (!(err instanceof RenderError2) || !ctx.errors) throw err;
+    ctx.errors.push(err);
+    return plain(false);
+  }
+  checkSteps(level.steps, { link, hasDiagram: true, codeHtml: null }, (message, step) => problem(message, level.stepsFence.line + step.line, "steps"));
+  const model = parseFlow(level.flow.text);
+  const entries = level.steps.map((step, i) => {
+    const group = groupOf(model, step.item);
+    const blocks = level.details.get(step.item);
+    return {
+      attrs: ` data-item="${esc(step.item)}" data-step="${i + 1}"${group ? ` data-group="${esc(group)}"` : ""}`,
+      details: blocks ? `<div class="am-steps-details">${renderBlocks2(blocks, ctx)}</div>` : ""
+    };
+  });
+  const pair = `<div class="am-steps-diagram">${groupSvg(diagram)}</div>${explainList(level.steps, ctx.ui, entries)}`;
+  return [text2, stepsBlock(pair, level.steps, ctx.ui, "explain")].filter(Boolean).join("\n");
+}
+var EXPLORER_HELP = `explorer \u2014 render a draft as an interactive architecture viewer (template: explorer)
+
+Rules:
+- Every ## panel is a level; the first level is the overview. A level holds one flow and one steps block, before its first ### line.
+- The steps block (<item>: <explanation>, one line per item) sets the order of the list and gives each item a one-line summary. Each item is a node of the flow, written as the node is.
+- A ### <item> line starts the details of that item, up to the next ### line or the end of the level. Details can hold any component: kv, a smaller flow, a table, a list, a code block.
+
+The page is a one-column Document view with every level, diagram and detail (also in print, export and without JavaScript). cols, span, rows and bare have no effect. An explorer draft is not a video: am video refuses it.
+
+am render reports, with the draft line: a level without a flow or a steps block, or with a second one; a ### section that names no step, or a second one for the same step; two levels with the same title; a step written with line numbers; a draft with no ## level.
+
+Example:
+\`\`\`\`md
+---
+template: explorer
+title: Checkout service
+---
+Every order goes through the checkout service.
+
+## A Order path
+
+\`\`\`flow LR
+Shopper -> Storefront -> Checkout API
+Checkout API -> Payments
+\`\`\`
+
+\`\`\`steps
+Storefront: The shopper fills the cart and presses Pay.
+Checkout API: Prices the order and asks for the payment.
+Payments: Authorizes the card.
+\`\`\`
+
+### Checkout API
+
+\`\`\`kv
+Input: cart, shipping address
+Timeout: 10 s for each call to Payments
+\`\`\`
+\`\`\`\``;
+
 // src/render.js
 var RenderError = class extends Error {
   constructor(message, { line, component, example } = {}) {
@@ -11621,7 +12023,7 @@ var LintError = class extends Error {
 };
 function renderDoc(source, overrides = {}, defaults2 = {}, { themes: themes2 = BUILTIN, previousLanguage, baseDir, codeDir, knownImages, knownCode, update: update2, closeAfter = false, colophon: colophon2 = true, scale = 1 } = {}) {
   const choices = { theme: themes2.choices("page") };
-  const { doc: parsed, errors } = parseDocLoose(source, { defaults: defaults2, choices });
+  const { doc: parsed, errors, notes } = parseDocLoose(source, { defaults: defaults2, choices });
   const meta = applyOverrides(parsed.meta, overrides, { ...CHOICES, ...choices });
   if (meta.template === "video") throw new ParseError("template: video is a video draft; render it with am video", 0);
   const problem = themes2.problem(meta.theme, "page");
@@ -11634,7 +12036,7 @@ function renderDoc(source, overrides = {}, defaults2 = {}, { themes: themes2 = B
     throw new LintError(warnings);
   }
   const refWarnings = codeDir ? checkRefs([...doc2.intro, ...doc2.panels.flatMap((p) => p.blocks)], { baseDir: codeDir }) : [];
-  const stats = { panels: doc2.panels.length, components: {}, code: [], codeWarnings: [], refWarnings, componentWarnings: [], htmlWarnings: [], mathWarnings: [] };
+  const stats = { panels: doc2.panels.length, components: {}, code: [], codeWarnings: [], refWarnings, componentWarnings: [], htmlWarnings: [...notes], mathWarnings: [] };
   const ui = language.ui;
   const ctx = { seq: 0, stats, errors, ui, dir: language.dir, scale, images: { baseDir, known: knownImages }, code: { baseDir: codeDir, known: knownCode } };
   const loose = doc2.intro.filter((b2) => b2.type === "fence" && COMPONENTS.get(b2.lang)?.panelOnly);
@@ -11643,7 +12045,12 @@ function renderDoc(source, overrides = {}, defaults2 = {}, { themes: themes2 = B
   }
   const introHtml = renderBlocks(doc2.intro.filter((b2) => !loose.includes(b2)), ctx);
   const host = { renderBlocks, renderBlock, RenderError };
-  const panels = doc2.panels.map((p) => ({ ...p, html: renderPanel(p.blocks, ctx, host) }));
+  const explorer2 = doc2.meta.template === "explorer";
+  const draftError = (message, line, component = "explorer") => errors.push(new RenderError(message, { line, component, example: EXPLORER_EXAMPLE }));
+  if (explorer2) explorerWarnings(doc2, source, (w2) => stats.componentWarnings.push({ ...w2, component: "explorer" }));
+  const levels = explorer2 ? parseExplorer(doc2, draftError).levels : [];
+  if (explorer2 && !levels.length) draftError("an explorer page needs at least one ## level: every ## heading is a level with its own flow and steps block", frontmatterLine(source, "template") || 1);
+  const panels = explorer2 ? levels.map((level) => ({ id: level.id, title: level.title, line: level.line, attrs: level.attrs.meta === void 0 ? {} : { meta: level.attrs.meta }, html: renderLevel(level, ctx, host, draftError) })) : doc2.panels.map((p) => ({ ...p, html: renderPanel(p.blocks, ctx, host) }));
   raiseAll(errors);
   const page = TEMPLATES[doc2.meta.template]({ meta: doc2.meta, introHtml, panels, ui, language });
   const body = language.dir === "rtl" ? isolateLtrRuns(page) : page;
@@ -11833,6 +12240,7 @@ var hasSteps = (html) => html.includes('class="am-steps"');
 var TAG_OR_COMMENT = /<!--[\s\S]*?-->|<([a-z][\w-]*)(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
 var hasImageTag = (html) => [...html.matchAll(TAG_OR_COMMENT)].some((m) => m[1]?.toLowerCase() === "img");
 var hasChart = (html) => html.includes('class="am-diagram am-chart"');
+var hasSubtitle = (html) => html.includes('class="am-node-sub"');
 function lightboxShell(ui, hasDiagrams) {
   if (!hasDiagrams) return "";
   return `<div class="am-lightbox" hidden aria-modal="true" role="dialog" aria-label="${esc(ui.diagram)}" data-expand="${esc(ui.expand)}">
@@ -11866,9 +12274,10 @@ function shell({ meta, language, body, source, embedded, update: update2, closeA
   const root = { lang: language.htmlLang, dir: language.dir, theme: meta.theme, mode: meta.mode, style: meta.style, scale };
   const interactiveTable = body.includes("<table data-am-table=");
   const hasImages = hasImageTag(body);
+  const isExplorer = body.includes('<main class="am-doc am-explorer"');
   const imageAttrs = hasImages ? ` data-am-image-open="${esc(ui.image.open)}" data-am-image-close="${esc(ui.image.close)}" data-am-image-sep="${esc(ui.colon)}"` : "";
   const script = `
-${RUNTIME_JS}${interactiveTable ? TABLE_JS : ""}${hasDelta(body) ? DELTA_JS : ""}${hasSteps(body) ? STEPS_JS : ""}${hasImages ? IMAGE_LIGHTBOX_JS : ""}${update2 ? UPDATE_JS : ""}${closeAfter ? CLOSE_AFTER_JS : ""}`;
+${RUNTIME_JS}${interactiveTable ? TABLE_JS : ""}${hasDelta(body) ? DELTA_JS : ""}${hasSteps(body) ? STEPS_JS : ""}${isExplorer ? EXPLORER_JS : ""}${hasImages ? IMAGE_LIGHTBOX_JS : ""}${update2 ? UPDATE_JS : ""}${closeAfter ? CLOSE_AFTER_JS : ""}`;
   return `<!doctype html>
 ${rootTag(root)}
 <head>
@@ -11878,7 +12287,7 @@ ${cspMeta([script], { live: true })}
 <meta name="generator" content="Answer me with HTML ${VERSION}">
 <title>${esc(meta.title || "Answer me with HTML")}</title>
 <style>
-${pageCss(embedded, { diff: body.includes('class="am-codeblock am-codeblock--diff"'), delta: hasDelta(body), rtl: language.dir === "rtl", math: hasMath(body), chart: hasChart(body), steps: hasSteps(body), image: hasImages, table: interactiveTable, update: Boolean(update2), closeAfter, scale })}
+${pageCss(embedded, { diff: body.includes('class="am-codeblock am-codeblock--diff"'), delta: hasDelta(body), rtl: language.dir === "rtl", math: hasMath(body), chart: hasChart(body), subtitle: hasSubtitle(body), steps: hasSteps(body), explorer: isExplorer, image: hasImages, table: interactiveTable, update: Boolean(update2), closeAfter, scale })}
 </style>
 </head>
 <body>
@@ -12500,6 +12909,7 @@ var FOCUS = /\[([^\]\n]+)\]/g;
 var VIDEO_THEMES = Object.freeze(themeNames("video"));
 function parseVideo(source, { defaults: defaults2 = {}, themeChoices = VIDEO_THEMES } = {}) {
   const doc2 = parseDoc(source, { defaults: { ...defaults2, template: "video" }, choices: { theme: themeChoices } });
+  if (doc2.meta.template === "explorer") throw new ParseError("template: explorer is a page draft; render it with am render", frontmatterLine(source, "template"));
   const intro = splitNarration(doc2.intro);
   const scenes = doc2.panels.map((p) => {
     const { blocks, beats } = splitNarration(p.blocks);
@@ -13304,7 +13714,7 @@ ${cspMeta([MUX_SCRIPT, EXPORT_SCRIPT, PLAYER_SCRIPT])}
 <meta name="generator" content="Answer me with HTML ${VERSION}">
 <title>${esc(meta.title || "Answer me with HTML")}</title>
 <style>
-${videoCss(embedded, { diff: scenesHtml.includes('class="am-codeblock am-codeblock--diff"'), delta: hasDelta(scenesHtml), rtl: language.dir === "rtl", chart: hasChart(scenesHtml) })}
+${videoCss(embedded, { diff: scenesHtml.includes('class="am-codeblock am-codeblock--diff"'), delta: hasDelta(scenesHtml), rtl: language.dir === "rtl", chart: hasChart(scenesHtml), subtitle: hasSubtitle(scenesHtml) })}
 </style>
 </head>
 <body>
@@ -13789,6 +14199,8 @@ async function writePngSlices(page, htmlFile, folder, onWarn = () => {
   const layout5 = await page.evaluate(`(async () => {
     // A steps block in a picture shows its numbers and its list, not the bar and the boxes of a reader's selection.
     for (const el of document.querySelectorAll('.am-steps--live')) el.classList.remove('am-steps--live');
+    // An explorer page opens in its explorer view; a picture shows the Document view.
+    document.documentElement.classList.remove('am-ex');
     await document.fonts.ready;
     await new Promise((r) => setTimeout(r, ${SETTLE_MS}));
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -14797,7 +15209,7 @@ file: tcp-handshake    # optional: the file name, ASCII letters and digits; use 
 cols: 3                # number of sheet grid columns, default 3
 style: 80              # STE check strictness: off | 80 (default, warn only) | strict (no page if it fails)
 mode: auto             # auto follows the system | light | dark
-source: asd-ste100.org # any other key shows in the page header meta line
+source: asd-ste100.org # any other key shows in the page header meta line, unless its value is a hex color with a letter (#1d4ed8)
 ---
 Intro (optional, shown below the title)
 
@@ -15836,10 +16248,11 @@ function cmdHelp(name2, { print, fail }) {
   if (name2 === "export") return print(EXPORT_HELP), 0;
   if (name2 === "patch") return print(PATCH_HELP), 0;
   if (name2 === "theme") return print(THEME_HELP), 0;
+  if (name2 === "explorer") return print(EXPLORER_HELP), 0;
   if (name2 === "html" || name2 === "svg") return print(RAW_HELP.replace(/LANG/g, name2)), 0;
   const comp = COMPONENTS.get(name2);
   if (!comp) {
-    fail(`\u2717 No component named "${name2}". Available: ${[...COMPONENTS.keys()].join(", ")}, html, svg, format, code, image, video, export, patch, theme`);
+    fail(`\u2717 No component named "${name2}". Available: ${[...COMPONENTS.keys()].join(", ")}, html, svg, format, code, image, video, export, patch, theme, explorer`);
     return 2;
   }
   print(`${comp.name} \u2014 ${comp.summary}
