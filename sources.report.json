@@ -4,7 +4,7 @@
   ],
   "sources": {
     "mattpocock": {
-      "sha": "825c8d1dd51f6492c331fdc934de5360571abe77",
+      "sha": "b2af6b7986a4c750c7a2e10c72c638e87cf8782e",
       "discovered": [
         "ask-matt",
         "chief-of-staff",
@@ -54,7 +54,7 @@
       ]
     },
     "cloudflare": {
-      "sha": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "sha": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
       "discovered": [
         "security-audit"
       ],

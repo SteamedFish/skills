@@ -2,16 +2,16 @@
   "mattpocock": {
     "repo": "https://github.com/mattpocock/skills",
     "ref": "main",
-    "sha": "825c8d1dd51f6492c331fdc934de5360571abe77",
+    "sha": "b2af6b7986a4c750c7a2e10c72c638e87cf8782e",
     "cfg": "73d80b709b6d",
-    "synced_at": "2026-12-09T17:02:08.322915+00:00"
+    "synced_at": "2026-12-10T18:35:20.574176+00:00"
   },
   "cloudflare": {
     "repo": "https://github.com/cloudflare/security-audit-skill",
     "ref": "main",
-    "sha": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+    "sha": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
     "cfg": "19362e717924",
-    "synced_at": "2026-11-09T09:26:15.344063+00:00"
+    "synced_at": "2026-12-10T18:35:21.224921+00:00"
   },
   "karpathy": {
     "repo": "https://github.com/Astro-Han/karpathy-llm-wiki",
