@@ -2,16 +2,16 @@
   "mattpocock": {
     "repo": "https://github.com/mattpocock/skills",
     "ref": "main",
-    "sha": "ac24c9a89025d53892464066877e1d78a3ae4110",
+    "sha": "fc4106b7afd55fce67ede6ec793f5501bd71054f",
     "cfg": "73d80b709b6d",
-    "synced_at": "2026-12-14T19:42:47.894602+00:00"
+    "synced_at": "2026-12-15T23:28:46.014205+00:00"
   },
   "cloudflare": {
     "repo": "https://github.com/cloudflare/security-audit-skill",
     "ref": "main",
-    "sha": "5852f9472931da430a06727b7943f26ac39fb08a",
+    "sha": "8304034de403082b389a20eeef0e19ad4bc2078c",
     "cfg": "19362e717924",
-    "synced_at": "2026-12-14T19:42:48.493742+00:00"
+    "synced_at": "2026-12-15T23:28:46.866115+00:00"
   },
   "karpathy": {
     "repo": "https://github.com/Astro-Han/karpathy-llm-wiki",
@@ -23,8 +23,8 @@
   "qingyun": {
     "repo": "https://github.com/QingYunA/answer-me-with-html",
     "ref": "main",
-    "sha": "a827df4b7e6f4d717b852ddb9c2c4bf3218f5461",
+    "sha": "954545c7b6b8fefb18890be5bc8dfe65ce8882e6",
     "cfg": "30b9e0e46f24",
-    "synced_at": "2026-12-14T19:42:49.462489+00:00"
+    "synced_at": "2026-12-15T23:28:48.231082+00:00"
   }
 }
