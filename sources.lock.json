@@ -2,9 +2,9 @@
   "mattpocock": {
     "repo": "https://github.com/mattpocock/skills",
     "ref": "main",
-    "sha": "4365b469e11c9fd62486a51d31fa783b5f83f7ad",
+    "sha": "f493834238bffbe5668f52fc35fd762f66902bba",
     "cfg": "73d80b709b6d",
-    "synced_at": "2026-12-16T14:38:12.458586+00:00"
+    "synced_at": "2026-12-17T10:09:50.493601+00:00"
   },
   "cloudflare": {
     "repo": "https://github.com/cloudflare/security-audit-skill",
