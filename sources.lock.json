@@ -9,9 +9,9 @@
   "cloudflare": {
     "repo": "https://github.com/cloudflare/security-audit-skill",
     "ref": "main",
-    "sha": "0f8d276b99c3d6ad50bd37c919d8ee76f92c5ba9",
+    "sha": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
     "cfg": "19362e717924",
-    "synced_at": "2026-12-16T14:38:12.895030+00:00"
+    "synced_at": "2026-12-18T09:52:09.236648+00:00"
   },
   "karpathy": {
     "repo": "https://github.com/Astro-Han/karpathy-llm-wiki",
@@ -23,8 +23,8 @@
   "qingyun": {
     "repo": "https://github.com/QingYunA/answer-me-with-html",
     "ref": "main",
-    "sha": "954545c7b6b8fefb18890be5bc8dfe65ce8882e6",
+    "sha": "2025df59acca9ebf3eccb3cd3ccb73b9fac6157a",
     "cfg": "30b9e0e46f24",
-    "synced_at": "2026-12-15T23:28:48.231082+00:00"
+    "synced_at": "2026-12-18T09:52:10.665272+00:00"
   }
 }
